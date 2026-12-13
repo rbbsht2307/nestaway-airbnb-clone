@@ -1,139 +1,203 @@
 @import "tailwindcss";
 
+/* Dark mode is toggled via html[data-theme="dark"] (see Navbar.tsx) */
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+/* --- Theme tokens: each one flips automatically in dark mode --- */
 :root {
-  --background: #ffffff;
-  --foreground: #222222;
+  --canvas: #ffffff;
+  --surface: #ffffff;
+  --subtle: #f6f6f7;
+  --line: #e9e9ec;
+  --line-strong: #d3d3d9;
+  --ink: #1c1c21;
+  --body: #46464f;
+  --muted: #6b6b75;
+  --shadow-rgb: 24 24 32;
+  color-scheme: light;
 }
 
-html {
-  scroll-behavior: smooth;
+html[data-theme="dark"] {
+  --canvas: #0f1115;
+  --surface: #181b20;
+  --subtle: #22262e;
+  --line: #2a303a;
+  --line-strong: #414957;
+  --ink: #f4f5f7;
+  --body: #d2d6dd;
+  --muted: #9ba3af;
+  --shadow-rgb: 0 0 0;
+  color-scheme: dark;
 }
 
-body {
-  background-color: #ffffff;
-  color: #222222;
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-  overflow-x: hidden;
-  transition: background-color 0.25s ease, color 0.25s ease;
+@theme inline {
+  --color-canvas: var(--canvas);
+  --color-surface: var(--surface);
+  --color-subtle: var(--subtle);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-ink: var(--ink);
+  --color-body: var(--body);
+  --color-muted: var(--muted);
+  --color-brand: #ff385c;
+  --color-brand-deep: #d70466;
+
+  --shadow-card: 0 1px 2px rgb(var(--shadow-rgb) / 0.06), 0 4px 12px rgb(var(--shadow-rgb) / 0.06);
+  --shadow-lift: 0 2px 4px rgb(var(--shadow-rgb) / 0.06), 0 8px 16px rgb(var(--shadow-rgb) / 0.08),
+    0 24px 48px rgb(var(--shadow-rgb) / 0.1);
+  --shadow-pop: 0 8px 24px rgb(var(--shadow-rgb) / 0.14), 0 32px 64px rgb(var(--shadow-rgb) / 0.2);
 }
 
-input,
-textarea,
-select {
-  color: #111827;
-}
-
-/* --- Dark Mode Theme (toggled via html[data-theme="dark"]) --- */
-html[data-theme="dark"] body {
-  background-color: #0f1115 !important;
-  color: #f3f4f6 !important;
-}
-
-html[data-theme="dark"] header,
-html[data-theme="dark"] footer,
-html[data-theme="dark"] .bg-white,
-html[data-theme="dark"] .bg-white\/95 {
-  background-color: #181b20 !important;
-}
-
-html[data-theme="dark"] .bg-gray-50,
-html[data-theme="dark"] .bg-gray-100 {
-  background-color: #22262e !important;
-}
-
-html[data-theme="dark"] .border-gray-100,
-html[data-theme="dark"] .border-gray-200,
-html[data-theme="dark"] .border-gray-300 {
-  border-color: #2d333f !important;
-}
-
-html[data-theme="dark"] .text-gray-900,
-html[data-theme="dark"] .text-gray-800 {
-  color: #f9fafb !important;
-}
-
-html[data-theme="dark"] .text-gray-700,
-html[data-theme="dark"] .text-gray-600 {
-  color: #d1d5db !important;
-}
-
-html[data-theme="dark"] .text-gray-500,
-html[data-theme="dark"] .text-gray-400 {
-  color: #9ca3af !important;
-}
-
-html[data-theme="dark"] input,
-html[data-theme="dark"] textarea,
-html[data-theme="dark"] select {
-  background-color: #181b20;
-  color: #f9fafb !important;
-}
-
-html[data-theme="dark"] .hover\:bg-gray-50:hover,
-html[data-theme="dark"] .hover\:bg-gray-100:hover {
-  background-color: #262b35 !important;
-}
-
-html[data-theme="dark"] .fill-gray-900 {
-  fill: #f9fafb !important;
-}
-
-/* Smooth keyframes */
-@keyframes fadeInUp {
-  from {
-    opacity: 0;
-    transform: translateY(12px);
+@layer base {
+  html {
+    scroll-behavior: smooth;
   }
-  to {
-    opacity: 1;
-    transform: translateY(0);
+
+  body {
+    background-color: var(--canvas);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    overflow-x: clip;
+    transition: background-color 0.25s ease, color 0.25s ease;
+  }
+
+  input,
+  textarea,
+  select {
+    color: var(--ink);
+  }
+
+  input::placeholder,
+  textarea::placeholder {
+    color: var(--muted);
+    opacity: 0.8;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--ink);
+    outline-offset: 2px;
+  }
+
+  button:active:not(:disabled) {
+    transform: scale(0.97);
+  }
+
+  /* Opacity only: a transform here would shift fixed children while animating */
+  main {
+    animation: fadeIn 0.35s ease-out;
   }
 }
 
-@keyframes modalPop {
-  from {
-    opacity: 0;
-    transform: scale(0.95) translateY(8px);
+/* --- Shared building blocks --- */
+@layer components {
+  .btn-brand {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-linear-to-r from-brand to-brand-deep
+      font-semibold text-white shadow-md shadow-brand/25 cursor-pointer transition duration-200
+      hover:shadow-lg hover:shadow-brand/35 hover:brightness-105
+      disabled:opacity-45 disabled:cursor-not-allowed disabled:shadow-none disabled:hover:brightness-100;
   }
-  to {
-    opacity: 1;
-    transform: scale(1) translateY(0);
+
+  .btn-dark {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-ink font-semibold text-canvas
+      cursor-pointer transition duration-200 hover:opacity-85 disabled:opacity-40 disabled:cursor-not-allowed;
   }
-}
 
-@keyframes slideInRight {
-  from {
-    opacity: 0;
-    transform: translateX(24px);
+  .btn-outline {
+    @apply inline-flex items-center justify-center gap-1.5 rounded-full border border-line-strong bg-surface
+      font-semibold text-ink cursor-pointer transition duration-200 hover:border-ink hover:bg-subtle
+      disabled:opacity-40 disabled:cursor-not-allowed disabled:hover:border-line-strong disabled:hover:bg-surface;
   }
-  to {
-    opacity: 1;
-    transform: translateX(0);
+
+  .btn-danger {
+    @apply inline-flex items-center justify-center gap-1.5 rounded-full border border-red-200 font-semibold
+      text-red-600 cursor-pointer transition duration-200 hover:bg-red-50 disabled:opacity-50
+      dark:border-red-500/35 dark:text-red-400 dark:hover:bg-red-500/10;
   }
-}
 
-main {
-  animation: fadeInUp 0.35s cubic-bezier(0.16, 1, 0.3, 1);
-}
+  .icon-btn {
+    @apply inline-flex shrink-0 items-center justify-center rounded-full text-ink cursor-pointer
+      transition duration-200 hover:bg-subtle;
+  }
 
-button:active:not(:disabled) {
-  transform: scale(0.97);
-}
+  .field {
+    @apply w-full rounded-xl border border-line-strong bg-surface px-3.5 py-2.5 text-sm outline-none
+      transition hover:border-muted focus:border-ink focus:ring-3 focus:ring-ink/10;
+  }
 
-.animate-card {
-  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.25s ease;
-}
+  .chip {
+    @apply rounded-full border px-4 py-2 text-xs font-medium cursor-pointer transition duration-200;
+  }
+  .chip-on {
+    @apply border-ink bg-ink text-canvas;
+  }
+  .chip-off {
+    @apply border-line-strong bg-surface text-body hover:border-ink;
+  }
 
-.animate-card:hover {
-  transform: translateY(-4px);
-}
+  .search-segment {
+    @apply relative min-w-0 rounded-2xl border border-line px-4 py-2 transition duration-200
+      hover:bg-subtle focus-within:bg-subtle focus-within:ring-2 focus-within:ring-ink/80
+      md:rounded-full md:border-0 md:px-3 lg:px-5
+      md:after:absolute md:after:inset-y-2.5 md:after:-right-0.5 md:after:w-px md:after:bg-line;
+  }
 
-.animate-modal {
-  animation: modalPop 0.22s cubic-bezier(0.16, 1, 0.3, 1);
-}
+  .panel {
+    @apply rounded-2xl border border-line bg-surface shadow-card;
+  }
 
-.animate-toast {
-  animation: slideInRight 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  .modal-overlay {
+    @apply fixed inset-0 z-50 flex items-center justify-center bg-black/55 p-4 backdrop-blur-sm;
+    animation: fadeIn 0.2s ease-out;
+  }
+  .modal-panel {
+    @apply w-full overflow-y-auto rounded-3xl border border-line bg-surface p-5 shadow-pop sm:p-7;
+    max-height: calc(100dvh - 2rem);
+    animation: modalPop 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .popover {
+    @apply absolute right-0 z-50 overflow-hidden rounded-2xl border border-line bg-surface py-2 text-sm shadow-pop;
+    animation: modalPop 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .badge-success {
+    @apply bg-emerald-50 text-emerald-800 dark:bg-emerald-500/15 dark:text-emerald-300;
+  }
+  .badge-danger {
+    @apply bg-red-50 text-red-700 dark:bg-red-500/15 dark:text-red-300;
+  }
+  .badge-brand {
+    @apply bg-rose-50 text-brand-deep dark:bg-brand/15 dark:text-rose-300;
+  }
+
+  .alert-error {
+    @apply rounded-xl border border-red-200 bg-red-50 text-sm text-red-700
+      dark:border-red-500/30 dark:bg-red-500/10 dark:text-red-300;
+  }
+
+  .empty-state {
+    @apply flex flex-col items-center rounded-3xl border border-line bg-linear-to-b from-subtle to-canvas
+      px-6 py-16 text-center sm:py-20;
+  }
+  .empty-icon {
+    @apply mb-5 flex h-16 w-16 items-center justify-center rounded-2xl border border-line bg-surface
+      text-brand shadow-lift;
+  }
+
+  .skeleton {
+    position: relative;
+    overflow: hidden;
+    background-color: var(--subtle);
+    border-radius: 0.5rem;
+  }
+  .skeleton::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    transform: translateX(-100%);
+    background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--ink) 7%, transparent), transparent);
+    animation: shimmer 1.5s infinite;
+  }
 }
 
 .no-scrollbar::-webkit-scrollbar {
@@ -142,4 +206,120 @@ button:active:not(:disabled) {
 .no-scrollbar {
   -ms-overflow-style: none;
   scrollbar-width: none;
+}
+
+/* Soft edges for the category strip; its padding keeps items clear at rest */
+.fade-edges {
+  mask-image: linear-gradient(90deg, transparent, #000 1.5rem, #000 calc(100% - 1.5rem), transparent);
+}
+
+/* --- React Day Picker (booking card) --- */
+.booking-calendar .rdp-root {
+  --rdp-accent-color: var(--color-brand-deep);
+  --rdp-accent-background-color: color-mix(in srgb, var(--color-brand) 14%, transparent);
+  --rdp-today-color: var(--color-brand);
+  --rdp-day-height: 2.5rem;
+  --rdp-day-width: auto;
+  --rdp-day_button-height: 2.375rem;
+  --rdp-day_button-width: 100%;
+  width: 100%;
+  max-width: 21rem;
+  font-size: 0.875rem;
+}
+.booking-calendar .rdp-months,
+.booking-calendar .rdp-month {
+  width: 100%;
+  max-width: none;
+}
+.booking-calendar .rdp-month_grid {
+  width: 100%;
+  table-layout: fixed;
+}
+.booking-calendar .rdp-caption_label {
+  font-size: 0.9375rem;
+  padding-left: 0.375rem;
+}
+.booking-calendar .rdp-chevron {
+  fill: var(--ink);
+}
+
+/* --- Leaflet map --- */
+.price-pin {
+  display: inline-block;
+  white-space: nowrap;
+  border-radius: 9999px;
+  border: 1px solid var(--line-strong);
+  background: var(--surface);
+  color: var(--ink);
+  padding: 5px 11px;
+  font-size: 13px;
+  font-weight: 700;
+  box-shadow: var(--shadow-card);
+  transition: transform 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+}
+.custom-price-pin {
+  background: none;
+  border: 0;
+}
+.custom-price-pin:hover .price-pin {
+  transform: scale(1.1);
+  background: var(--ink);
+  color: var(--canvas);
+}
+.leaflet-popup-content-wrapper,
+.leaflet-popup-tip {
+  background: var(--surface) !important;
+  color: var(--ink) !important;
+  box-shadow: var(--shadow-pop) !important;
+}
+.leaflet-popup-content-wrapper {
+  border-radius: 1rem !important;
+}
+.leaflet-popup-content {
+  margin: 10px !important;
+}
+html[data-theme="dark"] .leaflet-tile {
+  filter: brightness(0.7) contrast(1.1) saturate(0.8);
+}
+
+/* --- Motion --- */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes modalPop {
+  from {
+    opacity: 0;
+    transform: scale(0.96) translateY(10px);
+  }
+}
+
+@keyframes slideInRight {
+  from {
+    opacity: 0;
+    transform: translateX(24px);
+  }
+}
+
+@keyframes shimmer {
+  to {
+    transform: translateX(100%);
+  }
+}
+
+.animate-toast {
+  animation: slideInRight 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }

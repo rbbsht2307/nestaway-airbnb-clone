@@ -89,47 +89,47 @@ export default function BookingCard({ listing, blockedRanges }: BookingCardProps
 
   return (
     <>
-      <div className="sticky top-24 bg-white border border-gray-200 rounded-3xl p-6 shadow-xl shadow-gray-200/60">
+      <div className="rounded-3xl border border-line bg-surface p-5 shadow-lift lg:sticky lg:top-24 lg:max-h-[calc(100dvh-7rem)] lg:overflow-y-auto xl:p-6">
         {/* Header: Price & Rating */}
-        <div className="flex items-baseline justify-between mb-5">
+        <div className="mb-5 flex flex-wrap items-baseline justify-between gap-2">
           <div>
-            <span className="text-2xl font-bold text-gray-900">
+            <span className="text-[1.75rem] font-bold tracking-tight tabular-nums text-ink">
               {formatPrice(listing.price_per_night)}
             </span>{" "}
-            <span className="text-gray-500 text-sm">night</span>
+            <span className="text-sm text-muted">night</span>
           </div>
-          <div className="flex items-center gap-1 text-sm font-medium text-gray-800">
-            <Star className="w-4 h-4 fill-gray-900 text-gray-900" />
+          <div className="flex items-center gap-1 text-sm font-medium text-ink">
+            <Star className="h-4 w-4 fill-ink text-ink" />
             <span>{listing.rating.toFixed(2)}</span>
-            <span className="text-gray-300">·</span>
-            <span className="text-gray-500 underline">
+            <span className="text-line-strong">·</span>
+            <span className="text-muted underline underline-offset-4">
               {listing.reviews.length} reviews
             </span>
           </div>
         </div>
 
         {/* Selected Dates Summary */}
-        <div className="grid grid-cols-2 border border-gray-300 rounded-2xl overflow-hidden mb-3 text-xs">
-          <div className="p-3 border-r border-gray-300">
-            <p className="font-bold uppercase tracking-wide text-[10px] text-gray-500">
+        <div className="mb-3 grid grid-cols-2 overflow-hidden rounded-2xl border border-line-strong text-xs">
+          <div className="border-r border-line-strong p-3">
+            <p className="text-[10px] font-bold uppercase tracking-wider text-muted">
               Check-in
             </p>
-            <p className="text-sm font-medium text-gray-900 mt-0.5">
+            <p className="mt-0.5 text-sm font-medium text-ink">
               {range?.from ? format(range.from, "MMM d, yyyy") : "Add date"}
             </p>
           </div>
           <div className="p-3">
-            <p className="font-bold uppercase tracking-wide text-[10px] text-gray-500">
+            <p className="text-[10px] font-bold uppercase tracking-wider text-muted">
               Check-out
             </p>
-            <p className="text-sm font-medium text-gray-900 mt-0.5">
+            <p className="mt-0.5 text-sm font-medium text-ink">
               {range?.to ? format(range.to, "MMM d, yyyy") : "Add date"}
             </p>
           </div>
         </div>
 
         {/* Calendar */}
-        <div className="flex justify-center border border-gray-200 rounded-2xl p-2 mb-4 overflow-x-auto bg-gray-50/40">
+        <div className="booking-calendar mb-4 flex justify-center rounded-2xl border border-line p-2">
           <DayPicker
             mode="range"
             selected={range}
@@ -143,14 +143,14 @@ export default function BookingCard({ listing, blockedRanges }: BookingCardProps
         </div>
 
         {/* Guests Selector */}
-        <div className="border border-gray-300 rounded-2xl p-3.5 mb-4 flex items-center justify-between">
+        <div className="mb-4 flex items-center justify-between gap-3 rounded-2xl border border-line-strong p-3.5">
           <div>
-            <p className="text-[10px] font-bold uppercase tracking-wide text-gray-500">
+            <p className="text-[10px] font-bold uppercase tracking-wider text-muted">
               Guests
             </p>
-            <p className="text-sm font-medium text-gray-900">
+            <p className="text-sm font-medium text-ink">
               {guests} {guests === 1 ? "guest" : "guests"}{" "}
-              <span className="text-gray-400 font-normal">
+              <span className="font-normal text-muted">
                 (max {listing.max_guests})
               </span>
             </p>
@@ -159,14 +159,14 @@ export default function BookingCard({ listing, blockedRanges }: BookingCardProps
             <button
               type="button"
               onClick={() => setGuests((g) => Math.max(1, g - 1))}
-              className="w-8 h-8 rounded-full border border-gray-300 flex items-center justify-center hover:border-gray-900 transition cursor-pointer"
+              className="flex h-8 w-8 cursor-pointer items-center justify-center rounded-full border border-line-strong transition hover:border-ink hover:bg-subtle"
             >
               −
             </button>
             <button
               type="button"
               onClick={() => setGuests((g) => Math.min(listing.max_guests, g + 1))}
-              className="w-8 h-8 rounded-full border border-gray-300 flex items-center justify-center hover:border-gray-900 transition cursor-pointer"
+              className="flex h-8 w-8 cursor-pointer items-center justify-center rounded-full border border-line-strong transition hover:border-ink hover:bg-subtle"
             >
               +
             </button>
@@ -174,26 +174,26 @@ export default function BookingCard({ listing, blockedRanges }: BookingCardProps
         </div>
 
         {error && !showCheckout && (
-          <div className="mb-4 p-3 rounded-xl bg-red-50 text-red-700 text-sm flex items-start gap-2">
-            <AlertCircle className="w-4 h-4 mt-0.5 shrink-0" />
+          <div className="alert-error mb-4 flex items-start gap-2 p-3">
+            <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
             <span>{error}</span>
           </div>
         )}
 
         {confirmed ? (
-          <div className="p-4 rounded-2xl bg-green-50 border border-green-200 text-green-900 space-y-3">
+          <div className="badge-success space-y-3 rounded-2xl border border-emerald-200 p-4 dark:border-emerald-500/30">
             <div className="flex items-center gap-2 font-semibold">
-              <CheckCircle2 className="w-5 h-5 text-green-600" />
+              <CheckCircle2 className="h-5 w-5 text-emerald-600 dark:text-emerald-400" />
               <span>Reservation confirmed!</span>
             </div>
-            <p className="text-sm text-green-800">
+            <p className="text-sm">
               You&apos;re all set for {nights} {nights === 1 ? "night" : "nights"} at{" "}
               <span className="font-semibold">{listing.location}</span>.
             </p>
             <button
               type="button"
               onClick={() => router.push("/trips")}
-              className="w-full py-2.5 rounded-xl bg-gray-900 text-white text-sm font-semibold hover:bg-gray-800 transition cursor-pointer"
+              className="btn-dark w-full py-2.5 text-sm"
             >
               View in My Trips
             </button>
@@ -203,31 +203,31 @@ export default function BookingCard({ listing, blockedRanges }: BookingCardProps
             type="button"
             disabled={nights <= 0}
             onClick={openCheckout}
-            className="w-full py-3.5 rounded-xl bg-gradient-to-r from-[#E61E4D] via-[#E31C5F] to-[#D70466] hover:opacity-95 disabled:opacity-40 text-white font-semibold shadow-md transition cursor-pointer"
+            className="btn-brand w-full py-3.5"
           >
             Reserve
           </button>
         )}
 
-        <p className="text-center text-xs text-gray-500 mt-3">
+        <p className="mt-3 text-center text-xs text-muted">
           You won&apos;t be charged yet (mock checkout)
         </p>
 
         {/* Price Breakdown */}
         {nights > 0 && (
-          <div className="mt-5 pt-4 border-t border-gray-200 space-y-2.5 text-sm">
-            <div className="flex justify-between text-gray-700">
-              <span className="underline">
+          <div className="mt-5 space-y-3 border-t border-line pt-5 text-sm tabular-nums">
+            <div className="flex justify-between gap-3 text-body">
+              <span className="underline decoration-line-strong underline-offset-4">
                 {formatPrice(listing.price_per_night)} × {nights}{" "}
                 {nights === 1 ? "night" : "nights"}
               </span>
               <span>{formatPrice(subtotal, true)}</span>
             </div>
-            <div className="flex justify-between text-gray-700">
-              <span className="underline">Nestaway service fee (12%)</span>
+            <div className="flex justify-between gap-3 text-body">
+              <span className="underline decoration-line-strong underline-offset-4">Nestaway service fee (12%)</span>
               <span>{formatPrice(serviceFee, true)}</span>
             </div>
-            <div className="flex justify-between font-bold text-gray-900 pt-3 border-t border-gray-200 text-base">
+            <div className="flex justify-between gap-3 border-t border-line pt-4 text-lg font-bold tracking-tight text-ink">
               <span>Total ({currency})</span>
               <span>{formatPrice(total, true)}</span>
             </div>
@@ -237,118 +237,118 @@ export default function BookingCard({ listing, blockedRanges }: BookingCardProps
 
       {/* Modern Mocked Checkout Modal */}
       {showCheckout && range?.from && range?.to && (
-        <div className="fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex items-center justify-center p-4">
-          <div className="bg-white rounded-3xl max-w-lg w-full max-h-[90vh] overflow-y-auto p-6 shadow-2xl border border-gray-100 animate-modal">
-            <div className="flex items-center justify-between pb-4 border-b border-gray-200 mb-5">
-              <h2 className="text-xl font-bold text-gray-900">Confirm and pay</h2>
+        <div className="modal-overlay">
+          <div className="modal-panel max-w-lg">
+            <div className="mb-5 flex items-center justify-between border-b border-line pb-4">
+              <h2 className="text-xl font-bold tracking-tight text-ink">Confirm and pay</h2>
               <button
                 type="button"
                 onClick={() => setShowCheckout(false)}
-                className="p-2 rounded-full hover:bg-gray-100 cursor-pointer"
+                className="icon-btn p-2"
               >
                 <X className="w-5 h-5" />
               </button>
             </div>
 
-            <div className="flex gap-4 p-3.5 rounded-2xl bg-gray-50 border border-gray-200 mb-5">
+            <div className="mb-6 flex gap-4 rounded-2xl border border-line bg-subtle p-3.5">
               <img
                 src={
                   listing.images?.[0]?.image_url ||
                   "https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=400&q=80"
                 }
                 alt={listing.title}
-                className="w-20 h-20 rounded-xl object-cover shrink-0"
+                className="h-20 w-20 shrink-0 rounded-xl object-cover"
               />
               <div className="min-w-0">
-                <p className="text-xs text-gray-500">{listing.property_type}</p>
-                <p className="font-semibold text-sm text-gray-900 truncate">
+                <p className="text-xs text-muted">{listing.property_type}</p>
+                <p className="truncate text-sm font-semibold text-ink">
                   {listing.title}
                 </p>
-                <p className="text-xs text-gray-600 mt-1">
+                <p className="mt-1 text-xs text-muted">
                   {format(range.from, "MMM d")} – {format(range.to, "MMM d, yyyy")} ·{" "}
                   {guests} {guests === 1 ? "guest" : "guests"}
                 </p>
-                <p className="text-xs font-semibold text-gray-900 mt-1">
+                <p className="mt-1 text-xs font-semibold text-ink">
                   ★ {listing.rating.toFixed(2)} ({listing.reviews.length} reviews)
                 </p>
               </div>
             </div>
 
             <form onSubmit={handleConfirmAndPay} className="space-y-4">
-              <div className="flex items-center justify-between">
-                <span className="text-sm font-semibold text-gray-900 flex items-center gap-2">
-                  <CreditCard className="w-4 h-4 text-[#FF385C]" />
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <span className="flex items-center gap-2 text-sm font-semibold text-ink">
+                  <CreditCard className="h-4 w-4 text-brand" />
                   Pay with test card
                 </span>
-                <span className="text-[11px] font-medium px-2.5 py-0.5 rounded-full bg-amber-50 text-amber-700 border border-amber-200">
+                <span className="rounded-full border border-amber-200 bg-amber-50 px-2.5 py-0.5 text-[11px] font-medium text-amber-700 dark:border-amber-500/30 dark:bg-amber-500/10 dark:text-amber-300">
                   Demo / Mock Payment
                 </span>
               </div>
 
               <div className="space-y-3">
                 <div>
-                  <label className="block text-xs font-medium text-gray-600 mb-1">
+                  <label className="mb-1 block text-xs font-medium text-muted">
                     Cardholder name
                   </label>
                   <input
                     required
                     value={cardName}
                     onChange={(e) => setCardName(e.target.value)}
-                    className="w-full border border-gray-300 rounded-xl px-3.5 py-2.5 text-sm outline-none focus:border-gray-900"
+                    className="field"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-medium text-gray-600 mb-1">
+                  <label className="mb-1 block text-xs font-medium text-muted">
                     Card number
                   </label>
                   <input
                     required
                     value={cardNumber}
                     onChange={(e) => setCardNumber(e.target.value)}
-                    className="w-full border border-gray-300 rounded-xl px-3.5 py-2.5 text-sm font-mono outline-none focus:border-gray-900"
+                    className="field font-mono"
                   />
                 </div>
                 <div className="grid grid-cols-2 gap-3">
                   <div>
-                    <label className="block text-xs font-medium text-gray-600 mb-1">
+                    <label className="mb-1 block text-xs font-medium text-muted">
                       Expiration
                     </label>
                     <input
                       defaultValue="12 / 28"
-                      className="w-full border border-gray-300 rounded-xl px-3.5 py-2.5 text-sm outline-none focus:border-gray-900"
+                      className="field"
                     />
                   </div>
                   <div>
-                    <label className="block text-xs font-medium text-gray-600 mb-1">
+                    <label className="mb-1 block text-xs font-medium text-muted">
                       CVV
                     </label>
                     <input
                       defaultValue="123"
-                      className="w-full border border-gray-300 rounded-xl px-3.5 py-2.5 text-sm outline-none focus:border-gray-900"
+                      className="field"
                     />
                   </div>
                 </div>
               </div>
 
-              <div className="p-4 rounded-2xl bg-gray-50 border border-gray-200 space-y-2 text-sm">
-                <div className="flex justify-between text-gray-600">
+              <div className="space-y-2.5 rounded-2xl border border-line bg-subtle p-4 text-sm tabular-nums">
+                <div className="flex justify-between gap-3 text-muted">
                   <span>
                     {formatPrice(listing.price_per_night)} × {nights} nights
                   </span>
                   <span>{formatPrice(subtotal, true)}</span>
                 </div>
-                <div className="flex justify-between text-gray-600">
+                <div className="flex justify-between gap-3 text-muted">
                   <span>Nestaway service fee (12%)</span>
                   <span>{formatPrice(serviceFee, true)}</span>
                 </div>
-                <div className="flex justify-between font-bold text-gray-900 pt-2 border-t border-gray-200 text-base">
+                <div className="flex justify-between gap-3 border-t border-line pt-3 text-base font-bold text-ink">
                   <span>Total ({currency})</span>
                   <span>{formatPrice(total, true)}</span>
                 </div>
               </div>
 
               {error && (
-                <div className="p-3 rounded-xl bg-red-50 text-red-700 text-sm flex items-center gap-2">
+                <div className="alert-error flex items-center gap-2 p-3">
                   <AlertCircle className="w-4 h-4 shrink-0" />
                   <span>{error}</span>
                 </div>
@@ -357,7 +357,7 @@ export default function BookingCard({ listing, blockedRanges }: BookingCardProps
               <button
                 type="submit"
                 disabled={submitting}
-                className="w-full py-3.5 rounded-xl bg-gradient-to-r from-[#E61E4D] via-[#E31C5F] to-[#D70466] hover:opacity-95 disabled:opacity-50 text-white font-semibold flex items-center justify-center gap-2 shadow-md transition cursor-pointer"
+                className="btn-brand w-full py-4"
               >
                 <Lock className="w-4 h-4" />
                 {submitting
@@ -365,7 +365,7 @@ export default function BookingCard({ listing, blockedRanges }: BookingCardProps
                   : `Confirm and pay ${formatPrice(total, true)}`}
               </button>
 
-              <p className="text-center text-xs text-gray-400 flex items-center justify-center gap-1">
+              <p className="flex items-center justify-center gap-1 text-center text-xs text-muted">
                 <ShieldCheck className="w-3.5 h-3.5" /> Simulated checkout — no real card is charged
               </p>
             </form>

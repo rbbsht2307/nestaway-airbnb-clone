@@ -171,12 +171,12 @@ export default function HostDashboardPage() {
   const totalRevenue = confirmedBookings.reduce((sum, b) => sum + b.total_price, 0);
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+    <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 sm:py-10 lg:px-8">
       {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
+      <div className="mb-8 flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
         <div>
-          <h1 className="text-3xl font-bold text-gray-900">Host Dashboard</h1>
-          <p className="text-sm text-gray-500 mt-1">
+          <h1 className="text-3xl font-bold tracking-tight text-ink">Host Dashboard</h1>
+          <p className="mt-1 text-sm text-muted">
             Manage your properties and track incoming guest reservations.
           </p>
         </div>
@@ -184,7 +184,7 @@ export default function HostDashboardPage() {
         <button
           type="button"
           onClick={openCreateModal}
-          className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full bg-[#FF385C] hover:bg-[#e31c5f] text-white text-sm font-semibold shadow-sm transition cursor-pointer"
+          className="btn-brand rounded-full! px-5 py-2.5 text-sm"
         >
           <Plus className="w-4 h-4" />
           Add New Listing
@@ -192,34 +192,34 @@ export default function HostDashboardPage() {
       </div>
 
       {/* KPI Summary Cards */}
-      <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-8">
-        <div className="p-5 rounded-2xl border border-gray-200 bg-white flex items-center gap-4">
-          <div className="p-3 rounded-xl bg-rose-50 text-[#FF385C]">
+      <div className="mb-8 grid grid-cols-1 gap-4 sm:grid-cols-3">
+        <div className="panel flex items-center gap-4 rounded-3xl! p-5">
+          <div className="badge-brand rounded-2xl p-3">
             <Home className="w-6 h-6" />
           </div>
           <div>
-            <p className="text-xs font-medium uppercase text-gray-500">Active Listings</p>
-            <p className="text-2xl font-bold text-gray-900">{listings.length}</p>
+            <p className="text-xs font-medium uppercase tracking-wide text-muted">Active Listings</p>
+            <p className="text-2xl font-bold tracking-tight tabular-nums text-ink">{listings.length}</p>
           </div>
         </div>
 
-        <div className="p-5 rounded-2xl border border-gray-200 bg-white flex items-center gap-4">
-          <div className="p-3 rounded-xl bg-blue-50 text-blue-600">
+        <div className="panel flex items-center gap-4 rounded-3xl! p-5">
+          <div className="rounded-2xl bg-blue-50 p-3 text-blue-600 dark:bg-blue-500/15 dark:text-blue-300">
             <Calendar className="w-6 h-6" />
           </div>
           <div>
-            <p className="text-xs font-medium uppercase text-gray-500">Confirmed Bookings</p>
-            <p className="text-2xl font-bold text-gray-900">{confirmedBookings.length}</p>
+            <p className="text-xs font-medium uppercase tracking-wide text-muted">Confirmed Bookings</p>
+            <p className="text-2xl font-bold tracking-tight tabular-nums text-ink">{confirmedBookings.length}</p>
           </div>
         </div>
 
-        <div className="p-5 rounded-2xl border border-gray-200 bg-white flex items-center gap-4">
-          <div className="p-3 rounded-xl bg-green-50 text-green-600">
+        <div className="panel flex items-center gap-4 rounded-3xl! p-5">
+          <div className="badge-success rounded-2xl p-3">
             <DollarSign className="w-6 h-6" />
           </div>
           <div>
-            <p className="text-xs font-medium uppercase text-gray-500">Total Revenue</p>
-            <p className="text-2xl font-bold text-gray-900">
+            <p className="text-xs font-medium uppercase tracking-wide text-muted">Total Revenue</p>
+            <p className="text-2xl font-bold tracking-tight tabular-nums text-ink">
               ${totalRevenue.toFixed(2)}
             </p>
           </div>
@@ -227,14 +227,14 @@ export default function HostDashboardPage() {
       </div>
 
       {/* Tabs */}
-      <div className="flex gap-2 border-b border-gray-200 mb-6">
+      <div className="no-scrollbar mb-6 flex gap-2 overflow-x-auto border-b border-line">
         <button
           type="button"
           onClick={() => setTab("listings")}
-          className={`px-4 py-2.5 text-sm font-semibold border-b-2 transition cursor-pointer ${
+          className={`cursor-pointer whitespace-nowrap border-b-2 px-4 py-2.5 text-sm font-semibold transition ${
             tab === "listings"
-              ? "border-gray-900 text-gray-900"
-              : "border-transparent text-gray-500 hover:text-gray-900"
+              ? "border-ink text-ink"
+              : "border-transparent text-muted hover:text-ink"
           }`}
         >
           My Listings ({listings.length})
@@ -242,10 +242,10 @@ export default function HostDashboardPage() {
         <button
           type="button"
           onClick={() => setTab("bookings")}
-          className={`px-4 py-2.5 text-sm font-semibold border-b-2 transition cursor-pointer ${
+          className={`cursor-pointer whitespace-nowrap border-b-2 px-4 py-2.5 text-sm font-semibold transition ${
             tab === "bookings"
-              ? "border-gray-900 text-gray-900"
-              : "border-transparent text-gray-500 hover:text-gray-900"
+              ? "border-ink text-ink"
+              : "border-transparent text-muted hover:text-ink"
           }`}
         >
           Incoming Bookings ({bookings.length})
@@ -256,11 +256,29 @@ export default function HostDashboardPage() {
       {loading ? (
         <div className="space-y-3">
           {[1, 2, 3].map((i) => (
-            <div key={i} className="h-24 rounded-2xl bg-gray-100 animate-pulse" />
+            <div key={i} className="skeleton h-36 rounded-3xl!" />
           ))}
         </div>
+      ) : tab === "listings" && listings.length === 0 ? (
+        <div className="empty-state">
+          <div className="empty-icon">
+            <Home className="h-7 w-7" />
+          </div>
+          <p className="text-lg font-semibold tracking-tight text-ink">No listings yet</p>
+          <p className="mt-1 max-w-sm text-sm text-muted">
+            Publish your first property to start receiving bookings.
+          </p>
+          <button
+            type="button"
+            onClick={openCreateModal}
+            className="btn-brand mt-6 rounded-full! px-6 py-2.5 text-sm"
+          >
+            <Plus className="h-4 w-4" />
+            Add New Listing
+          </button>
+        </div>
       ) : tab === "listings" ? (
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
           {listings.map((listing) => {
             const cover =
               listing.images?.[0]?.image_url ||
@@ -268,16 +286,16 @@ export default function HostDashboardPage() {
             return (
               <div
                 key={listing.id}
-                className="flex gap-4 p-4 rounded-2xl border border-gray-200 bg-white"
+                className="panel flex min-w-0 gap-4 rounded-3xl! p-4 transition duration-300 hover:shadow-lift"
               >
                 <Link
                   href={`/listings/${listing.id}`}
-                  className="w-28 h-28 rounded-xl overflow-hidden shrink-0 bg-gray-100"
+                  className="h-24 w-24 shrink-0 overflow-hidden rounded-2xl bg-subtle sm:h-28 sm:w-28"
                 >
                   <img
                     src={cover}
                     alt={listing.title}
-                    className="w-full h-full object-cover"
+                    className="h-full w-full object-cover transition duration-500 hover:scale-105"
                   />
                 </Link>
 
@@ -285,31 +303,31 @@ export default function HostDashboardPage() {
                   <div>
                     <Link
                       href={`/listings/${listing.id}`}
-                      className="font-semibold text-gray-900 hover:underline truncate block"
+                      className="block truncate font-semibold tracking-tight text-ink hover:underline"
                     >
                       {listing.title}
                     </Link>
-                    <p className="text-xs text-gray-500 mt-0.5">
+                    <p className="mt-0.5 text-xs text-muted">
                       {listing.location} · {listing.category}
                     </p>
-                    <p className="text-sm font-bold text-gray-900 mt-1.5">
+                    <p className="mt-1.5 text-sm font-bold text-ink">
                       ${listing.price_per_night}{" "}
-                      <span className="font-normal text-gray-500">/ night</span>
+                      <span className="font-normal text-muted">/ night</span>
                     </p>
                   </div>
 
-                  <div className="flex items-center gap-2 mt-3">
+                  <div className="mt-3 flex flex-wrap items-center gap-2">
                     <button
                       type="button"
                       onClick={() => openEditModal(listing)}
-                      className="inline-flex items-center gap-1 px-3 py-1.5 rounded-full border border-gray-300 text-xs font-medium text-gray-700 hover:bg-gray-50 cursor-pointer"
+                      className="btn-outline px-3 py-1.5 text-xs"
                     >
                       <Pencil className="w-3.5 h-3.5" /> Edit
                     </button>
                     <button
                       type="button"
                       onClick={() => handleDelete(listing.id, listing.title)}
-                      className="inline-flex items-center gap-1 px-3 py-1.5 rounded-full border border-red-200 text-xs font-medium text-red-600 hover:bg-red-50 cursor-pointer"
+                      className="btn-danger px-3 py-1.5 text-xs"
                     >
                       <Trash2 className="w-3.5 h-3.5" /> Delete
                     </button>
@@ -320,7 +338,10 @@ export default function HostDashboardPage() {
           })}
         </div>
       ) : bookings.length === 0 ? (
-        <div className="text-center py-16 border border-dashed border-gray-200 rounded-2xl text-gray-500">
+        <div className="empty-state text-muted">
+          <div className="empty-icon">
+            <Calendar className="h-7 w-7" />
+          </div>
           No incoming bookings yet.
         </div>
       ) : (
@@ -328,27 +349,25 @@ export default function HostDashboardPage() {
           {bookings.map((booking) => (
             <div
               key={booking.id}
-              className="p-4 rounded-2xl border border-gray-200 bg-white flex flex-col sm:flex-row sm:items-center justify-between gap-4"
+              className="panel flex flex-col justify-between gap-4 rounded-3xl! p-5 sm:flex-row sm:items-center"
             >
               <div>
-                <div className="flex items-center gap-2">
+                <div className="flex flex-wrap items-center gap-2">
                   <Link
                     href={`/listings/${booking.listing_id}`}
-                    className="font-semibold text-gray-900 hover:underline"
+                    className="font-semibold text-ink hover:underline"
                   >
                     {booking.listing?.title || `Listing #${booking.listing_id}`}
                   </Link>
                   <span
-                    className={`px-2.5 py-0.5 rounded-full text-xs font-semibold capitalize ${
-                      booking.status === "cancelled"
-                        ? "bg-red-50 text-red-700"
-                        : "bg-green-50 text-green-700"
+                    className={`rounded-full px-2.5 py-0.5 text-xs font-semibold capitalize ${
+                      booking.status === "cancelled" ? "badge-danger" : "badge-success"
                     }`}
                   >
                     {booking.status}
                   </span>
                 </div>
-                <div className="flex flex-wrap items-center gap-4 text-sm text-gray-600 mt-1.5">
+                <div className="mt-1.5 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-muted">
                   <span className="flex items-center gap-1">
                     <Calendar className="w-4 h-4" />
                     {booking.check_in} → {booking.check_out}
@@ -361,14 +380,14 @@ export default function HostDashboardPage() {
               </div>
 
               <div className="flex items-center gap-4">
-                <span className="font-bold text-gray-900">
+                <span className="font-bold tabular-nums text-ink">
                   ${booking.total_price.toFixed(2)}
                 </span>
                 {booking.status === "confirmed" && (
                   <button
                     type="button"
                     onClick={() => handleCancelBooking(booking.id)}
-                    className="px-3 py-1.5 rounded-full border border-red-200 text-xs font-medium text-red-600 hover:bg-red-50 cursor-pointer"
+                    className="btn-danger px-3 py-1.5 text-xs"
                   >
                     Cancel
                   </button>
@@ -381,30 +400,30 @@ export default function HostDashboardPage() {
 
       {/* Create / Edit Modal */}
       {showModal && (
-        <div className="fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4">
-          <div className="bg-white rounded-2xl max-w-xl w-full max-h-[90vh] overflow-y-auto p-6 shadow-xl">
-            <div className="flex items-center justify-between mb-5">
-              <h2 className="text-xl font-bold text-gray-900">
+        <div className="modal-overlay">
+          <div className="modal-panel max-w-xl">
+            <div className="mb-5 flex items-center justify-between">
+              <h2 className="text-xl font-bold tracking-tight text-ink">
                 {editingId ? "Edit Listing" : "Create New Listing"}
               </h2>
               <button
                 type="button"
                 onClick={() => setShowModal(false)}
-                className="p-1.5 rounded-full hover:bg-gray-100 cursor-pointer"
+                className="icon-btn p-1.5"
               >
                 <X className="w-5 h-5" />
               </button>
             </div>
 
             {formError && (
-              <div className="mb-4 p-3 rounded-xl bg-red-50 text-red-700 text-sm">
+              <div className="alert-error mb-4 p-3">
                 {formError}
               </div>
             )}
 
             <form onSubmit={handleSaveListing} className="space-y-4">
               <div>
-                <label className="block text-xs font-semibold text-gray-600 mb-1">
+                <label className="mb-1 block text-xs font-semibold text-muted">
                   Title
                 </label>
                 <input
@@ -413,13 +432,13 @@ export default function HostDashboardPage() {
                   value={form.title}
                   onChange={(e) => setForm({ ...form, title: e.target.value })}
                   placeholder="e.g. Modern Lakeside Villa"
-                  className="w-full border border-gray-300 rounded-xl px-3 py-2 text-sm outline-none focus:border-gray-900"
+                  className="field"
                 />
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-xs font-semibold text-gray-600 mb-1">
+                  <label className="mb-1 block text-xs font-semibold text-muted">
                     Location
                   </label>
                   <input
@@ -427,17 +446,17 @@ export default function HostDashboardPage() {
                     value={form.location}
                     onChange={(e) => setForm({ ...form, location: e.target.value })}
                     placeholder="e.g. Goa, India"
-                    className="w-full border border-gray-300 rounded-xl px-3 py-2 text-sm outline-none focus:border-gray-900"
+                    className="field"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-semibold text-gray-600 mb-1">
+                  <label className="mb-1 block text-xs font-semibold text-muted">
                     Category
                   </label>
                   <select
                     value={form.category}
                     onChange={(e) => setForm({ ...form, category: e.target.value })}
-                    className="w-full border border-gray-300 rounded-xl px-3 py-2 text-sm outline-none focus:border-gray-900 bg-white"
+                    className="field"
                   >
                     {CATEGORIES.map((c) => (
                       <option key={c} value={c}>
@@ -448,9 +467,9 @@ export default function HostDashboardPage() {
                 </div>
               </div>
 
-              <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+              <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
                 <div>
-                  <label className="block text-xs font-semibold text-gray-600 mb-1">
+                  <label className="mb-1 block text-xs font-semibold text-muted">
                     Price / night ($)
                   </label>
                   <input
@@ -461,11 +480,11 @@ export default function HostDashboardPage() {
                     onChange={(e) =>
                       setForm({ ...form, price_per_night: Number(e.target.value) })
                     }
-                    className="w-full border border-gray-300 rounded-xl px-3 py-2 text-sm outline-none focus:border-gray-900"
+                    className="field"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-semibold text-gray-600 mb-1">
+                  <label className="mb-1 block text-xs font-semibold text-muted">
                     Max Guests
                   </label>
                   <input
@@ -476,11 +495,11 @@ export default function HostDashboardPage() {
                     onChange={(e) =>
                       setForm({ ...form, max_guests: Number(e.target.value) })
                     }
-                    className="w-full border border-gray-300 rounded-xl px-3 py-2 text-sm outline-none focus:border-gray-900"
+                    className="field"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-semibold text-gray-600 mb-1">
+                  <label className="mb-1 block text-xs font-semibold text-muted">
                     Bedrooms
                   </label>
                   <input
@@ -491,11 +510,11 @@ export default function HostDashboardPage() {
                     onChange={(e) =>
                       setForm({ ...form, bedrooms: Number(e.target.value) })
                     }
-                    className="w-full border border-gray-300 rounded-xl px-3 py-2 text-sm outline-none focus:border-gray-900"
+                    className="field"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-semibold text-gray-600 mb-1">
+                  <label className="mb-1 block text-xs font-semibold text-muted">
                     Bathrooms
                   </label>
                   <input
@@ -506,13 +525,13 @@ export default function HostDashboardPage() {
                     onChange={(e) =>
                       setForm({ ...form, bathrooms: Number(e.target.value) })
                     }
-                    className="w-full border border-gray-300 rounded-xl px-3 py-2 text-sm outline-none focus:border-gray-900"
+                    className="field"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-gray-600 mb-1">
+                <label className="mb-1 block text-xs font-semibold text-muted">
                   Property Type
                 </label>
                 <input
@@ -522,12 +541,12 @@ export default function HostDashboardPage() {
                     setForm({ ...form, property_type: e.target.value })
                   }
                   placeholder="e.g. Entire villa, Treehouse, Entire loft"
-                  className="w-full border border-gray-300 rounded-xl px-3 py-2 text-sm outline-none focus:border-gray-900"
+                  className="field"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-gray-600 mb-1">
+                <label className="mb-1 block text-xs font-semibold text-muted">
                   Description
                 </label>
                 <textarea
@@ -539,12 +558,12 @@ export default function HostDashboardPage() {
                     setForm({ ...form, description: e.target.value })
                   }
                   placeholder="Describe the space, neighborhood, and highlights..."
-                  className="w-full border border-gray-300 rounded-xl px-3 py-2 text-sm outline-none focus:border-gray-900"
+                  className="field"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-gray-600 mb-1">
+                <label className="mb-1 block text-xs font-semibold text-muted">
                   Amenities (comma-separated)
                 </label>
                 <input
@@ -553,12 +572,12 @@ export default function HostDashboardPage() {
                     setForm({ ...form, amenities: e.target.value })
                   }
                   placeholder="Wifi,Pool,Kitchen,Air conditioning"
-                  className="w-full border border-gray-300 rounded-xl px-3 py-2 text-sm outline-none focus:border-gray-900"
+                  className="field"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-gray-600 mb-1">
+                <label className="mb-1 block text-xs font-semibold text-muted">
                   Image URLs (one per line)
                 </label>
                 <textarea
@@ -568,7 +587,7 @@ export default function HostDashboardPage() {
                     setForm({ ...form, image_urls: e.target.value })
                   }
                   placeholder="https://images.unsplash.com/..."
-                  className="w-full border border-gray-300 rounded-xl px-3 py-2 text-xs font-mono outline-none focus:border-gray-900"
+                  className="field font-mono text-xs!"
                 />
               </div>
 
@@ -576,14 +595,14 @@ export default function HostDashboardPage() {
                 <button
                   type="button"
                   onClick={() => setShowModal(false)}
-                  className="px-5 py-2 rounded-full border border-gray-300 text-sm font-medium text-gray-700 hover:bg-gray-50 cursor-pointer"
+                  className="btn-outline px-5 py-2 text-sm"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
                   disabled={saving}
-                  className="px-6 py-2 rounded-full bg-[#FF385C] hover:bg-[#e31c5f] text-white text-sm font-semibold disabled:opacity-50 cursor-pointer"
+                  className="btn-brand rounded-full! px-6 py-2 text-sm"
                 >
                   {saving
                     ? "Saving..."

@@ -61,7 +61,7 @@ export default function MapView({ listings }: { listings: Listing[] }) {
 
       const priceIcon = L.divIcon({
         className: "custom-price-pin",
-        html: `<div style="background:#ffffff;color:#111827;font-weight:700;font-size:13px;padding:5px 10px;border-radius:9999px;border:1px solid #d1d5db;box-shadow:0 2px 8px rgba(0,0,0,0.18);white-space:nowrap;">$${listing.price_per_night}</div>`,
+        html: `<div class="price-pin">$${listing.price_per_night}</div>`,
         iconSize: [60, 30],
         iconAnchor: [30, 15],
       });
@@ -74,9 +74,9 @@ export default function MapView({ listings }: { listings: Listing[] }) {
         .addTo(map)
         .bindPopup(
           `<div style="width:200px;font-family:sans-serif;">
-            <img src="${cover}" style="width:100%;height:110px;object-fit:cover;border-radius:10px;margin-bottom:6px;" />
-            <div style="font-weight:600;font-size:13px;color:#111;">${listing.location}</div>
-            <div style="font-size:12px;color:#555;margin:2px 0;">${listing.title}</div>
+            <img src="${cover}" style="width:100%;height:110px;object-fit:cover;border-radius:12px;margin-bottom:8px;" />
+            <div style="font-weight:600;font-size:13px;">${listing.location}</div>
+            <div style="font-size:12px;color:var(--muted);margin:2px 0;">${listing.title}</div>
             <div style="font-weight:700;font-size:13px;margin-top:4px;">$${listing.price_per_night} / night · ★ ${listing.rating.toFixed(2)}</div>
             <a href="/listings/${listing.id}" style="display:inline-block;margin-top:6px;color:#FF385C;font-weight:600;font-size:12px;text-decoration:none;">View stay →</a>
           </div>`
@@ -98,7 +98,7 @@ export default function MapView({ listings }: { listings: Listing[] }) {
   return (
     <div
       ref={mapRef}
-      className="w-full h-[65vh] rounded-2xl overflow-hidden border border-gray-200 shadow-sm z-0"
+      className="z-0 h-[65vh] min-h-80 w-full overflow-hidden rounded-3xl border border-line shadow-lift"
     />
   );
 }

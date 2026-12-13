@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { Calendar, Users, MapPin, XCircle } from "lucide-react";
+import { Calendar, Users, MapPin, XCircle, Luggage } from "lucide-react";
 import { cancelBooking, getGuestTrips } from "@/lib/api";
 import { Booking } from "@/lib/types";
 
@@ -45,27 +45,30 @@ export default function TripsPage() {
   };
 
   return (
-    <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-      <h1 className="text-3xl font-bold text-gray-900 mb-2">My Trips</h1>
-      <p className="text-sm text-gray-500 mb-8">
+    <div className="mx-auto max-w-5xl px-4 py-8 sm:px-6 sm:py-10 lg:px-8">
+      <h1 className="mb-2 text-3xl font-bold tracking-tight text-ink">My Trips</h1>
+      <p className="mb-8 text-sm text-muted">
         View your upcoming stays and manage reservations.
       </p>
 
       {loading ? (
         <div className="space-y-4">
           {[1, 2].map((i) => (
-            <div key={i} className="h-36 rounded-2xl bg-gray-100 animate-pulse" />
+            <div key={i} className="skeleton h-48 rounded-3xl!" />
           ))}
         </div>
       ) : trips.length === 0 ? (
-        <div className="text-center py-20 border border-dashed border-gray-200 rounded-2xl">
-          <p className="text-lg font-semibold text-gray-900">No trips booked yet</p>
-          <p className="text-sm text-gray-500 mt-1">
+        <div className="empty-state">
+          <div className="empty-icon">
+            <Luggage className="h-7 w-7" />
+          </div>
+          <p className="text-lg font-semibold tracking-tight text-ink">No trips booked yet</p>
+          <p className="mt-1 max-w-sm text-sm text-muted">
             Time to dust off your bags and start planning your next adventure.
           </p>
           <Link
             href="/"
-            className="mt-5 inline-block px-6 py-2.5 rounded-full bg-[#FF385C] text-white text-sm font-semibold hover:bg-[#e31c5f]"
+            className="btn-brand mt-6 rounded-full! px-6 py-2.5 text-sm"
           >
             Start exploring
           </Link>
@@ -81,33 +84,31 @@ export default function TripsPage() {
             return (
               <div
                 key={trip.id}
-                className="flex flex-col sm:flex-row gap-5 p-4 bg-white border border-gray-200 rounded-2xl shadow-sm"
+                className="panel flex flex-col gap-5 rounded-3xl! p-4 transition duration-300 hover:shadow-lift sm:flex-row"
               >
                 <Link
                   href={`/listings/${trip.listing_id}`}
-                  className="sm:w-52 h-40 shrink-0 rounded-xl overflow-hidden bg-gray-100"
+                  className="h-48 shrink-0 overflow-hidden rounded-2xl bg-subtle sm:h-auto sm:min-h-44 sm:w-56"
                 >
                   <img
                     src={cover}
                     alt={trip.listing?.title || "Listing"}
-                    className="w-full h-full object-cover hover:scale-105 transition"
+                    className="h-full w-full object-cover transition duration-500 hover:scale-105"
                   />
                 </Link>
 
-                <div className="flex-1 flex flex-col justify-between">
+                <div className="flex min-w-0 flex-1 flex-col justify-between">
                   <div>
                     <div className="flex items-start justify-between gap-3">
                       <Link
                         href={`/listings/${trip.listing_id}`}
-                        className="text-lg font-semibold text-gray-900 hover:underline"
+                        className="text-lg font-semibold tracking-tight text-ink hover:underline"
                       >
                         {trip.listing?.title || `Listing #${trip.listing_id}`}
                       </Link>
                       <span
-                        className={`px-3 py-1 rounded-full text-xs font-semibold capitalize ${
-                          isCancelled
-                            ? "bg-red-50 text-red-700"
-                            : "bg-green-50 text-green-700"
+                        className={`shrink-0 rounded-full px-3 py-1 text-xs font-semibold capitalize ${
+                          isCancelled ? "badge-danger" : "badge-success"
                         }`}
                       >
                         {trip.status}
@@ -115,26 +116,26 @@ export default function TripsPage() {
                     </div>
 
                     {trip.listing?.location && (
-                      <p className="flex items-center gap-1 text-sm text-gray-500 mt-1">
+                      <p className="mt-1 flex items-center gap-1 text-sm text-muted">
                         <MapPin className="w-4 h-4" /> {trip.listing.location}
                       </p>
                     )}
 
-                    <div className="flex flex-wrap items-center gap-4 text-sm text-gray-700 mt-3">
+                    <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1.5 text-sm text-body">
                       <span className="flex items-center gap-1.5">
-                        <Calendar className="w-4 h-4 text-gray-500" />
+                        <Calendar className="h-4 w-4 text-muted" />
                         {trip.check_in} → {trip.check_out}
                       </span>
                       <span className="flex items-center gap-1.5">
-                        <Users className="w-4 h-4 text-gray-500" />
+                        <Users className="h-4 w-4 text-muted" />
                         {trip.guests_count}{" "}
                         {trip.guests_count === 1 ? "guest" : "guests"}
                       </span>
                     </div>
                   </div>
 
-                  <div className="flex items-center justify-between pt-4 mt-4 border-t border-gray-100">
-                    <p className="text-base font-bold text-gray-900">
+                  <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-line pt-4">
+                    <p className="text-base font-bold tabular-nums text-ink">
                       Total: ${trip.total_price.toFixed(2)}
                     </p>
 
@@ -143,7 +144,7 @@ export default function TripsPage() {
                         type="button"
                         disabled={cancellingId === trip.id}
                         onClick={() => handleCancel(trip.id)}
-                        className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full border border-red-200 text-red-600 hover:bg-red-50 text-sm font-medium disabled:opacity-50 cursor-pointer"
+                        className="btn-danger px-4 py-2 text-sm"
                       >
                         <XCircle className="w-4 h-4" />
                         {cancellingId === trip.id

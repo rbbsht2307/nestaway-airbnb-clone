@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import type { Metadata } from "next";
 import "./globals.css";
 import Navbar from "@/components/Navbar";
@@ -18,10 +19,13 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en">
-      <body className="bg-white text-gray-900 antialiased min-h-screen flex flex-col">
+      <body className="bg-canvas text-ink antialiased min-h-screen flex flex-col">
         <ToastProvider>
           <CurrencyProvider>
-            <Navbar />
+            {/* usePathname() is request-time data on dynamic routes (cacheComponents) */}
+            <Suspense fallback={<div className="h-16 border-b border-line sm:h-20" />}>
+              <Navbar />
+            </Suspense>
             <main className="flex-1">{children}</main>
             <Footer />
           </CurrencyProvider>
