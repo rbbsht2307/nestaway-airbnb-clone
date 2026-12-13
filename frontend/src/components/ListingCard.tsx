@@ -42,9 +42,9 @@ export default function ListingCard({
   };
 
   return (
-    <div className="group relative flex flex-col rounded-2xl p-2 -m-2 transition-all duration-300 ease-out hover:-translate-y-1.5 hover:bg-white hover:shadow-xl hover:shadow-black/8">
+    <div className="group relative -m-2 flex min-w-0 flex-col rounded-3xl p-2 transition duration-300 ease-out hover:-translate-y-1 hover:bg-surface hover:shadow-lift">
       {isGuestFavorite && (
-        <span className="absolute top-5 left-5 z-10 px-3 py-1 rounded-full bg-white/95 text-gray-900 text-xs font-semibold shadow-sm pointer-events-none transition-transform duration-300 group-hover:scale-105">
+        <span className="pointer-events-none absolute left-5 top-5 z-10 rounded-full border border-white/50 bg-white/75 px-3 py-1 text-xs font-semibold text-gray-900 shadow-sm backdrop-blur-md dark:border-white/15 dark:bg-black/55 dark:text-white">
           Guest favorite
         </span>
       )}
@@ -57,7 +57,7 @@ export default function ListingCard({
           e.stopPropagation();
           onToggleWishlist(listing.id);
         }}
-        className="absolute top-5 right-5 z-10 p-2 rounded-full bg-black/20 hover:bg-black/40 backdrop-blur-xs transition-all duration-200 hover:scale-110 active:scale-90 cursor-pointer"
+        className="absolute right-5 top-5 z-10 cursor-pointer rounded-full bg-black/25 p-2 backdrop-blur-md transition duration-200 hover:scale-110 hover:bg-black/45 active:scale-90"
       >
         <Heart
           className={`w-5 h-5 transition-all duration-200 ${
@@ -69,14 +69,14 @@ export default function ListingCard({
       </button>
 
       <Link href={`/listings/${listing.id}`} className="block">
-        <div className="relative aspect-square w-full overflow-hidden rounded-2xl bg-gray-100">
+        <div className="relative aspect-[20/19] w-full overflow-hidden rounded-2xl bg-subtle">
           <img
             src={images[imgIndex]}
             alt={listing.title}
-            className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-105"
+            className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.06]"
           />
 
-          <div className="pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-black/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+          <div className="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-linear-to-t from-black/45 to-transparent opacity-60 transition-opacity duration-300 group-hover:opacity-100" />
 
           {images.length > 1 && (
             <>
@@ -84,7 +84,7 @@ export default function ListingCard({
                 type="button"
                 aria-label="Previous photo"
                 onClick={prevImage}
-                className="opacity-0 -translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 absolute left-2.5 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-white/95 hover:bg-white shadow-md flex items-center justify-center text-gray-800 transition-all duration-200 hover:scale-110 active:scale-95 cursor-pointer"
+                className="absolute left-2.5 top-1/2 flex h-8 w-8 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full bg-white/90 text-gray-800 opacity-0 shadow-md backdrop-blur transition duration-200 hover:scale-110 hover:bg-white focus-visible:opacity-100 group-hover:opacity-100 pointer-coarse:opacity-90"
               >
                 <ChevronLeft className="w-4 h-4" />
               </button>
@@ -92,7 +92,7 @@ export default function ListingCard({
                 type="button"
                 aria-label="Next photo"
                 onClick={nextImage}
-                className="opacity-0 translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 absolute right-2.5 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-white/95 hover:bg-white shadow-md flex items-center justify-center text-gray-800 transition-all duration-200 hover:scale-110 active:scale-95 cursor-pointer"
+                className="absolute right-2.5 top-1/2 flex h-8 w-8 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full bg-white/90 text-gray-800 opacity-0 shadow-md backdrop-blur transition duration-200 hover:scale-110 hover:bg-white focus-visible:opacity-100 group-hover:opacity-100 pointer-coarse:opacity-90"
               >
                 <ChevronRight className="w-4 h-4" />
               </button>
@@ -120,27 +120,27 @@ export default function ListingCard({
           )}
         </div>
 
-        <div className="mt-3 px-0.5 space-y-0.5">
+        <div className="mt-3 space-y-0.5 px-1 pb-1">
           <div className="flex items-center justify-between gap-2">
-            <h3 className="font-semibold text-[15px] text-gray-900 truncate group-hover:text-[#FF385C] transition-colors duration-200">
+            <h3 className="truncate text-[15px] font-semibold tracking-tight text-ink">
               {listing.location}
             </h3>
-            <span className="flex items-center gap-1 text-sm font-medium text-gray-900 shrink-0">
-              <Star className="w-3.5 h-3.5 fill-gray-900 text-gray-900" />
+            <span className="flex shrink-0 items-center gap-1 text-sm font-medium tabular-nums text-ink">
+              <Star className="h-3.5 w-3.5 fill-ink text-ink" />
               {listing.rating.toFixed(2)}
             </span>
           </div>
 
-          <p className="text-sm text-gray-500 truncate">{listing.title}</p>
-          <p className="text-sm text-gray-500">
+          <p className="truncate text-sm text-muted">{listing.title}</p>
+          <p className="truncate text-sm text-muted">
             {listing.property_type} · {listing.max_guests} guests
           </p>
 
-          <p className="pt-1 text-[15px] text-gray-900">
-            <span className="font-semibold">
+          <p className="pt-1.5 text-[15px] text-ink">
+            <span className="font-bold tracking-tight">
               {formatPrice(listing.price_per_night)}
             </span>{" "}
-            <span className="text-gray-600 font-normal">night</span>
+            <span className="font-normal text-muted">night</span>
           </p>
         </div>
       </Link>

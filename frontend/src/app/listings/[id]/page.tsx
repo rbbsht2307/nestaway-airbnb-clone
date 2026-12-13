@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { Suspense, useEffect, useState } from "react";
 import { useParams } from "next/navigation";
 import Link from "next/link";
 import {
@@ -28,7 +28,31 @@ import { BlockedDateRange, ListingDetail } from "@/lib/types";
 import BookingCard from "@/components/BookingCard";
 import { useToast } from "@/components/ToastProvider";
 
+function DetailSkeleton() {
+  return (
+    <div className="mx-auto max-w-6xl space-y-5 px-4 py-6 sm:px-6 lg:px-8">
+      <div className="skeleton h-8 w-2/3 sm:w-1/2" />
+      <div className="skeleton h-4 w-1/3" />
+      <div className="grid gap-2 md:h-[460px] md:grid-cols-4 md:grid-rows-2">
+        <div className="skeleton h-64 rounded-3xl! md:col-span-2 md:row-span-2 md:h-full" />
+        {[1, 2, 3, 4].map((i) => (
+          <div key={i} className="skeleton hidden rounded-2xl! md:block" />
+        ))}
+      </div>
+    </div>
+  );
+}
+
+// useParams() is request-time data, so it needs a Suspense boundary (cacheComponents).
 export default function ListingDetailPage() {
+  return (
+    <Suspense fallback={<DetailSkeleton />}>
+      <ListingDetailView />
+    </Suspense>
+  );
+}
+
+function ListingDetailView() {
   const params = useParams();
   const id = String(params.id);
   const { showToast } = useToast();
@@ -108,23 +132,18 @@ export default function ListingDetailPage() {
   };
 
   if (loading) {
-    return (
-      <div className="max-w-6xl mx-auto px-4 py-10 animate-pulse space-y-6">
-        <div className="h-8 bg-gray-200 rounded w-1/2" />
-        <div className="h-96 bg-gray-200 rounded-3xl" />
-      </div>
-    );
+    return <DetailSkeleton />;
   }
 
   if (error || !listing) {
     return (
-      <div className="max-w-4xl mx-auto px-4 py-16 text-center">
-        <p className="text-lg font-semibold text-gray-900">
+      <div className="mx-auto max-w-4xl px-4 py-16 text-center">
+        <p className="text-lg font-semibold text-ink">
           {error || "Listing not found"}
         </p>
         <Link
           href="/"
-          className="mt-4 inline-block text-[#FF385C] font-medium hover:underline"
+          className="mt-4 inline-block font-medium text-brand hover:underline"
         >
           ← Back to Explore
         </Link>
@@ -150,31 +169,31 @@ export default function ListingDetailPage() {
     .filter(Boolean);
 
   return (
-    <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-6 pb-20">
+    <div className="mx-auto max-w-6xl px-4 py-6 pb-20 sm:px-6 lg:px-8">
       <Link
         href="/"
-        className="inline-flex items-center gap-1.5 text-sm text-gray-600 hover:text-gray-900 mb-4"
+        className="group mb-4 inline-flex items-center gap-1.5 text-sm font-medium text-muted transition hover:text-ink"
       >
-        <ArrowLeft className="w-4 h-4" /> Back to Explore
+        <ArrowLeft className="h-4 w-4 transition-transform group-hover:-translate-x-0.5" /> Back to Explore
       </Link>
 
       {/* Title & Save */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5">
+      <div className="mb-5 flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
         <div>
-          <h1 className="text-2xl sm:text-3xl font-bold text-gray-900 tracking-tight">
+          <h1 className="text-2xl font-bold tracking-tight text-balance text-ink sm:text-[2rem] sm:leading-tight">
             {listing.title}
           </h1>
-          <div className="flex flex-wrap items-center gap-3 text-sm text-gray-600 mt-1.5">
-            <span className="flex items-center gap-1 font-semibold text-gray-900">
-              <Star className="w-4 h-4 fill-gray-900" /> {listing.rating.toFixed(2)}
+          <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1.5 text-sm text-muted">
+            <span className="flex items-center gap-1 font-semibold text-ink">
+              <Star className="h-4 w-4 fill-ink" /> {listing.rating.toFixed(2)}
             </span>
             <span>·</span>
-            <span className="underline">{listing.reviews.length} reviews</span>
+            <span className="underline underline-offset-4">{listing.reviews.length} reviews</span>
             <span>·</span>
             <span className="flex items-center gap-1">
               <MapPin className="w-4 h-4" /> {listing.location}
             </span>
-            <span className="px-2.5 py-0.5 rounded-full bg-gray-100 text-xs font-medium text-gray-700">
+            <span className="rounded-full border border-line bg-subtle px-2.5 py-0.5 text-xs font-medium text-body">
               {listing.category}
             </span>
           </div>
@@ -183,11 +202,11 @@ export default function ListingDetailPage() {
         <button
           type="button"
           onClick={handleWishlist}
-          className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-gray-300 hover:bg-gray-50 text-sm font-semibold self-start transition cursor-pointer"
+          className="btn-outline shrink-0 gap-2 self-start px-4 py-2 text-sm"
         >
           <Heart
             className={`w-4 h-4 ${
-              isSaved ? "fill-[#FF385C] text-[#FF385C]" : "text-gray-700"
+              isSaved ? "fill-brand text-brand" : "text-ink"
             }`}
           />
           {isSaved ? "Saved" : "Save"}
@@ -195,35 +214,39 @@ export default function ListingDetailPage() {
       </div>
 
       {/* Airbnb 5-Photo Bento Grid */}
-      <div className="grid grid-cols-1 md:grid-cols-4 md:grid-rows-2 gap-2.5 rounded-3xl overflow-hidden mb-10 md:h-[440px]">
-        <div className="md:col-span-2 md:row-span-2 h-64 md:h-full">
+      <div className="mb-10 grid grid-cols-1 gap-2 overflow-hidden rounded-3xl shadow-card md:h-[460px] md:grid-cols-4 md:grid-rows-2">
+        <div
+          className={`h-64 overflow-hidden bg-subtle sm:h-80 md:row-span-2 md:h-full ${
+            images.length === 1 ? "md:col-span-4" : "md:col-span-2"
+          }`}
+        >
           <img
             src={images[0].image_url}
             alt={listing.title}
-            className="w-full h-full object-cover hover:brightness-95 transition"
+            className="h-full w-full object-cover transition duration-500 ease-out hover:scale-[1.03] hover:brightness-90"
           />
         </div>
         {images.slice(1, 5).map((img) => (
-          <div key={img.id} className="hidden md:block h-full">
+          <div key={img.id} className="hidden h-full overflow-hidden bg-subtle md:block">
             <img
               src={img.image_url}
               alt={listing.title}
-              className="w-full h-full object-cover hover:brightness-95 transition"
+              className="h-full w-full object-cover transition duration-500 ease-out hover:scale-[1.03] hover:brightness-90"
             />
           </div>
         ))}
       </div>
 
       {/* Main Content + Sticky Booking Sidebar */}
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-12">
-        <div className="lg:col-span-2 space-y-8">
+      <div className="grid grid-cols-1 gap-10 lg:grid-cols-3 lg:gap-12 xl:gap-16">
+        <div className="min-w-0 space-y-8 lg:col-span-2">
           {/* Host Card with Superhost & Identity Verified Badges */}
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-7 border-b border-gray-200">
+          <div className="flex flex-col justify-between gap-4 border-b border-line pb-8 sm:flex-row sm:items-center">
             <div>
-              <h2 className="text-xl font-semibold text-gray-900">
+              <h2 className="text-xl font-semibold tracking-tight text-ink">
                 {listing.property_type} hosted by {listing.host.name}
               </h2>
-              <div className="flex flex-wrap items-center gap-4 text-sm text-gray-600 mt-1.5">
+              <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-muted">
                 <span className="flex items-center gap-1">
                   <Users className="w-4 h-4" /> {listing.max_guests} guests
                 </span>
@@ -234,11 +257,11 @@ export default function ListingDetailPage() {
                   <Bath className="w-4 h-4" /> {listing.bathrooms} baths
                 </span>
               </div>
-              <div className="flex flex-wrap items-center gap-2 mt-3">
-                <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-rose-50 text-[#FF385C] text-xs font-semibold">
+              <div className="mt-3 flex flex-wrap items-center gap-2">
+                <span className="badge-brand inline-flex items-center gap-1 rounded-full px-3 py-1 text-xs font-semibold">
                   <Award className="w-3.5 h-3.5" /> Superhost
                 </span>
-                <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 text-xs font-semibold">
+                <span className="badge-success inline-flex items-center gap-1 rounded-full px-3 py-1 text-xs font-semibold">
                   <ShieldCheck className="w-3.5 h-3.5" /> Identity verified
                 </span>
               </div>
@@ -249,13 +272,13 @@ export default function ListingDetailPage() {
                 <img
                   src={listing.host.avatar_url}
                   alt={listing.host.name}
-                  className="w-14 h-14 rounded-full object-cover border border-gray-200"
+                  className="h-14 w-14 rounded-full border-2 border-surface object-cover shadow-lift"
                 />
               )}
               <button
                 type="button"
                 onClick={() => setShowContactModal(true)}
-                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl border border-gray-900 text-gray-900 hover:bg-gray-900 hover:text-white text-xs font-semibold transition cursor-pointer"
+                className="inline-flex cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-xl border border-ink px-4 py-2.5 text-xs font-semibold text-ink transition hover:bg-ink hover:text-canvas"
               >
                 <MessageSquare className="w-3.5 h-3.5" /> Contact Host
               </button>
@@ -263,22 +286,22 @@ export default function ListingDetailPage() {
           </div>
 
           {/* Description */}
-          <div className="pb-7 border-b border-gray-200">
-            <h3 className="text-lg font-semibold mb-2.5">About this place</h3>
-            <p className="text-gray-700 leading-relaxed">{listing.description}</p>
+          <div className="border-b border-line pb-8">
+            <h3 className="mb-2.5 text-lg font-semibold tracking-tight">About this place</h3>
+            <p className="max-w-prose leading-7 text-body">{listing.description}</p>
           </div>
 
           {/* Amenities */}
           {amenitiesList.length > 0 && (
-            <div className="pb-7 border-b border-gray-200">
-              <h3 className="text-lg font-semibold mb-4">What this place offers</h3>
-              <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
+            <div className="border-b border-line pb-8">
+              <h3 className="mb-4 text-lg font-semibold tracking-tight">What this place offers</h3>
+              <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
                 {amenitiesList.map((amenity) => (
                   <div
                     key={amenity}
-                    className="flex items-center gap-2.5 p-3 rounded-xl bg-gray-50 border border-gray-100 text-sm text-gray-800"
+                    className="flex min-w-0 items-center gap-2.5 rounded-2xl border border-line bg-surface p-3.5 text-sm text-ink transition hover:border-line-strong hover:shadow-card"
                   >
-                    <Check className="w-4 h-4 text-[#FF385C] shrink-0" />
+                    <Check className="h-4 w-4 shrink-0 text-brand" />
                     <span>{amenity}</span>
                   </div>
                 ))}
@@ -288,18 +311,18 @@ export default function ListingDetailPage() {
 
           {/* Reviews + Leave a Review Form */}
           <div className="space-y-6">
-            <h3 className="text-xl font-semibold flex items-center gap-2">
-              <Star className="w-5 h-5 fill-gray-900" />
+            <h3 className="flex items-center gap-2 text-xl font-semibold tracking-tight">
+              <Star className="h-5 w-5 fill-ink" />
               {listing.rating.toFixed(2)} · {listing.reviews.length} reviews
             </h3>
 
             {/* Write a Review Card */}
             <form
               onSubmit={handleReviewSubmit}
-              className="p-5 rounded-2xl bg-gray-50 border border-gray-200 space-y-3"
+              className="space-y-3 rounded-3xl border border-line bg-subtle p-5"
             >
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <p className="text-sm font-semibold text-gray-900">
+                <p className="text-sm font-semibold text-ink">
                   Leave a review
                 </p>
                 <div className="flex items-center gap-1">
@@ -308,13 +331,13 @@ export default function ListingDetailPage() {
                       key={star}
                       type="button"
                       onClick={() => setReviewRating(star)}
-                      className="p-0.5 cursor-pointer"
+                      className="cursor-pointer rounded-md p-0.5 transition hover:scale-115"
                     >
                       <Star
-                        className={`w-5 h-5 transition ${
+                        className={`h-5 w-5 transition ${
                           star <= reviewRating
-                            ? "fill-[#FF385C] text-[#FF385C]"
-                            : "text-gray-300"
+                            ? "fill-brand text-brand"
+                            : "text-line-strong"
                         }`}
                       />
                     </button>
@@ -329,14 +352,14 @@ export default function ListingDetailPage() {
                 value={reviewComment}
                 onChange={(e) => setReviewComment(e.target.value)}
                 placeholder="Share your experience with future guests..."
-                className="w-full bg-white border border-gray-300 rounded-xl px-3.5 py-2.5 text-sm outline-none focus:border-gray-900"
+                className="field"
               />
 
               <div className="flex justify-end">
                 <button
                   type="submit"
                   disabled={submittingReview || reviewComment.trim().length < 3}
-                  className="px-5 py-2 rounded-full bg-gray-900 hover:bg-gray-800 disabled:opacity-40 text-white text-xs font-semibold transition cursor-pointer"
+                  className="btn-dark rounded-full! px-5 py-2.5 text-xs"
                 >
                   {submittingReview ? "Posting..." : "Post review"}
                 </button>
@@ -344,30 +367,30 @@ export default function ListingDetailPage() {
             </form>
 
             {/* Reviews Grid */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
               {listing.reviews.map((review) => (
                 <div
                   key={review.id}
-                  className="p-4 rounded-2xl border border-gray-200 bg-white space-y-2.5"
+                  className="panel min-w-0 space-y-3 p-5"
                 >
                   <div className="flex items-center gap-3">
                     {review.user.avatar_url && (
                       <img
                         src={review.user.avatar_url}
                         alt={review.user.name}
-                        className="w-10 h-10 rounded-full object-cover"
+                        className="h-10 w-10 rounded-full object-cover"
                       />
                     )}
                     <div>
-                      <p className="font-semibold text-sm text-gray-900">
+                      <p className="text-sm font-semibold text-ink">
                         {review.user.name}
                       </p>
-                      <p className="text-xs text-gray-500">
+                      <p className="text-xs text-muted">
                         ★ {review.rating.toFixed(1)}
                       </p>
                     </div>
                   </div>
-                  <p className="text-sm text-gray-700 leading-relaxed">
+                  <p className="text-sm leading-relaxed break-words text-body">
                     {review.comment}
                   </p>
                 </div>
@@ -384,34 +407,34 @@ export default function ListingDetailPage() {
 
       {/* Contact Host Placeholder Modal */}
       {showContactModal && (
-        <div className="fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex items-center justify-center p-4">
-          <div className="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl space-y-4">
+        <div className="modal-overlay">
+          <div className="modal-panel max-w-md space-y-4">
             <div className="flex items-center justify-between">
-              <h3 className="text-lg font-bold text-gray-900">
+              <h3 className="text-lg font-bold tracking-tight text-ink">
                 Message {listing.host.name}
               </h3>
               <button
                 type="button"
                 onClick={() => setShowContactModal(false)}
-                className="p-1.5 rounded-full hover:bg-gray-100 cursor-pointer"
+                className="icon-btn p-1.5"
               >
                 <X className="w-5 h-5" />
               </button>
             </div>
-            <div className="p-4 rounded-2xl bg-gray-50 border border-gray-200 text-sm text-gray-600 space-y-2">
-              <p className="font-semibold text-gray-900">
+            <div className="space-y-2 rounded-2xl border border-line bg-subtle p-4 text-sm text-muted">
+              <p className="font-semibold text-ink">
                 Real-time Messaging — Coming Soon
               </p>
               <p>
                 Direct guest-to-host chat is mocked for this release. Superhost{" "}
-                <span className="font-medium text-gray-900">{listing.host.name}</span>{" "}
+                <span className="font-medium text-ink">{listing.host.name}</span>{" "}
                 typically responds within an hour.
               </p>
             </div>
             <button
               type="button"
               onClick={() => setShowContactModal(false)}
-              className="w-full py-2.5 rounded-xl bg-gray-900 text-white text-sm font-semibold hover:bg-gray-800 cursor-pointer"
+              className="btn-dark w-full py-3 text-sm"
             >
               Got it
             </button>

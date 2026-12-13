@@ -4,6 +4,7 @@ import { useEffect, useState, useCallback } from "react";
 import dynamic from "next/dynamic";
 import {
   Search,
+  SearchX,
   ChevronLeft,
   ChevronRight,
   Sparkles,
@@ -148,14 +149,14 @@ export default function HomePage() {
   };
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 pb-24">
+    <div className="mx-auto max-w-7xl px-4 pb-28 pt-5 sm:px-6 sm:pt-7 lg:px-8">
       {/* Authentic Airbnb Pill Search Bar */}
       <form
         onSubmit={handleSearchSubmit}
-        className="max-w-4xl mx-auto bg-white border border-gray-300 rounded-3xl md:rounded-full p-2.5 md:pl-6 shadow-md hover:shadow-lg transition grid grid-cols-1 md:grid-cols-[1.4fr_1fr_1fr_0.8fr_auto] items-center gap-2 mb-7"
+        className="mx-auto mb-8 grid max-w-4xl grid-cols-2 items-stretch gap-1 rounded-3xl border border-line bg-surface p-2 shadow-lift transition-shadow duration-300 hover:shadow-pop md:grid-cols-[1.2fr_1fr_1fr_0.9fr_auto] lg:grid-cols-[1.4fr_1fr_1fr_0.8fr_auto] md:items-center md:rounded-full"
       >
-        <div className="px-2 md:border-r border-gray-200">
-          <label className="block text-[11px] font-bold text-gray-800">Where</label>
+        <div className="search-segment col-span-2 md:col-span-1">
+          <label className="block cursor-text text-[11px] font-bold tracking-wide text-ink">Where</label>
           <input
             type="text"
             placeholder="Search destinations"
@@ -164,12 +165,12 @@ export default function HomePage() {
               setLocation(e.target.value);
               setPage(1);
             }}
-            className="w-full text-sm text-gray-900 placeholder-gray-400 outline-none bg-transparent"
+            className="w-full bg-transparent text-sm outline-none"
           />
         </div>
 
-        <div className="px-2 md:border-r border-gray-200">
-          <label className="block text-[11px] font-bold text-gray-800">Check in</label>
+        <div className="search-segment">
+          <label className="block cursor-text text-[11px] font-bold tracking-wide text-ink">Check in</label>
           <input
             type="date"
             value={checkIn}
@@ -177,12 +178,12 @@ export default function HomePage() {
               setCheckIn(e.target.value);
               setPage(1);
             }}
-            className="w-full text-xs text-gray-700 outline-none bg-transparent"
+            className="w-full min-w-0 bg-transparent text-xs text-body outline-none"
           />
         </div>
 
-        <div className="px-2 md:border-r border-gray-200">
-          <label className="block text-[11px] font-bold text-gray-800">Check out</label>
+        <div className="search-segment">
+          <label className="block cursor-text text-[11px] font-bold tracking-wide text-ink">Check out</label>
           <input
             type="date"
             value={checkOut}
@@ -191,12 +192,12 @@ export default function HomePage() {
               setCheckOut(e.target.value);
               setPage(1);
             }}
-            className="w-full text-xs text-gray-700 outline-none bg-transparent"
+            className="w-full min-w-0 bg-transparent text-xs text-body outline-none"
           />
         </div>
 
-        <div className="px-2">
-          <label className="block text-[11px] font-bold text-gray-800">Who</label>
+        <div className="search-segment col-span-2 md:col-span-1 md:after:hidden">
+          <label className="block cursor-text text-[11px] font-bold tracking-wide text-ink">Who</label>
           <input
             type="number"
             min={1}
@@ -206,13 +207,13 @@ export default function HomePage() {
               setGuests(e.target.value);
               setPage(1);
             }}
-            className="w-full text-sm text-gray-900 placeholder-gray-400 outline-none bg-transparent"
+            className="w-full bg-transparent text-sm outline-none"
           />
         </div>
 
         <button
           type="submit"
-          className="bg-[#FF385C] hover:bg-[#e31c5f] text-white px-5 py-3 rounded-full text-sm font-semibold flex items-center justify-center gap-1.5 transition cursor-pointer"
+          className="btn-brand col-span-2 rounded-full! px-6 py-3.5 text-sm md:col-span-1"
         >
           <Search className="w-4 h-4" />
           <span>Search</span>
@@ -220,8 +221,8 @@ export default function HomePage() {
       </form>
 
       {/* Category Strip + Filters Button */}
-      <div className="flex items-center justify-between gap-4 pb-3 mb-6 border-b border-gray-100">
-        <div className="flex items-center gap-7 overflow-x-auto no-scrollbar">
+      <div className="mb-6 flex items-center justify-between gap-2 border-b border-line sm:gap-4">
+        <div className="fade-edges no-scrollbar -ml-6 flex min-w-0 items-center gap-6 overflow-x-auto px-6 sm:gap-8">
           {CATEGORIES.map(({ label, icon: Icon }) => {
             const active = category === label;
             return (
@@ -232,13 +233,13 @@ export default function HomePage() {
                   setCategory(label);
                   setPage(1);
                 }}
-                className={`flex flex-col items-center gap-1.5 pb-2 border-b-2 text-xs font-medium whitespace-nowrap transition cursor-pointer ${
+                className={`group relative flex shrink-0 cursor-pointer flex-col items-center gap-1.5 whitespace-nowrap pb-3 pt-1 text-xs font-medium transition-colors after:absolute after:inset-x-0 after:bottom-0 after:h-0.5 after:rounded-full after:transition-transform after:duration-300 ${
                   active
-                    ? "border-gray-900 text-gray-900"
-                    : "border-transparent text-gray-500 hover:text-gray-900"
+                    ? "text-ink after:bg-ink"
+                    : "text-muted after:scale-x-0 after:bg-line-strong hover:text-ink hover:after:scale-x-100"
                 }`}
               >
-                <Icon className="w-5 h-5" />
+                <Icon className="h-5 w-5 transition-transform duration-200 group-hover:-translate-y-0.5" />
                 <span>{label}</span>
               </button>
             );
@@ -248,12 +249,13 @@ export default function HomePage() {
         <button
           type="button"
           onClick={() => setShowFiltersModal(true)}
-          className="shrink-0 flex items-center gap-2 px-4 py-2.5 rounded-xl border border-gray-300 hover:border-gray-900 text-xs font-semibold text-gray-800 transition cursor-pointer bg-white"
+          aria-label="Filters"
+          className="btn-outline mb-2 shrink-0 gap-2 rounded-xl! px-3 py-2.5 text-xs sm:px-4"
         >
           <SlidersHorizontal className="w-4 h-4" />
-          <span>Filters</span>
+          <span className="hidden sm:inline">Filters</span>
           {activeFilterCount > 0 && (
-            <span className="w-5 h-5 rounded-full bg-gray-900 text-white text-[11px] flex items-center justify-center">
+            <span className="flex h-5 w-5 items-center justify-center rounded-full bg-ink text-[11px] text-canvas">
               {activeFilterCount}
             </span>
           )}
@@ -261,16 +263,16 @@ export default function HomePage() {
       </div>
 
       {/* Results Count + Clear Button */}
-      <div className="flex items-center justify-between mb-5">
-        <p className="text-sm text-gray-600">
-          Showing <span className="font-semibold text-gray-900">{total}</span>{" "}
+      <div className="mb-5 flex items-center justify-between gap-3">
+        <p className="text-sm text-muted">
+          Showing <span className="font-semibold text-ink">{total}</span>{" "}
           {total === 1 ? "stay" : "stays"}
         </p>
         {(location || checkIn || checkOut || guests || category !== "All" || activeFilterCount > 0) && (
           <button
             type="button"
             onClick={resetAllFilters}
-            className="text-sm font-semibold text-[#FF385C] hover:underline cursor-pointer"
+            className="cursor-pointer rounded-full px-3 py-1.5 text-sm font-semibold text-brand transition hover:bg-brand/10"
           >
             Clear all filters
           </button>
@@ -278,32 +280,35 @@ export default function HomePage() {
       </div>
 
       {error && (
-        <div className="p-4 rounded-xl bg-red-50 text-red-700 text-sm mb-6">
+        <div className="alert-error mb-6 p-4">
           {error} — Make sure your FastAPI backend is running on port 8000.
         </div>
       )}
 
       {/* Content: Skeletons / Empty / Map / Grid */}
       {loading ? (
-        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+        <div className="grid grid-cols-1 gap-x-6 gap-y-9 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
           {Array.from({ length: 8 }).map((_, i) => (
-            <div key={i} className="animate-pulse space-y-3">
-              <div className="aspect-square rounded-2xl bg-gray-200" />
-              <div className="h-4 bg-gray-200 rounded w-3/4" />
-              <div className="h-3 bg-gray-200 rounded w-1/2" />
+            <div key={i} className="space-y-3">
+              <div className="skeleton aspect-[20/19] rounded-2xl!" />
+              <div className="skeleton h-4 w-3/4" />
+              <div className="skeleton h-3 w-1/2" />
             </div>
           ))}
         </div>
       ) : listings.length === 0 ? (
-        <div className="text-center py-20 border border-dashed border-gray-200 rounded-2xl">
-          <p className="text-lg font-semibold text-gray-900">No stays match your filters</p>
-          <p className="text-sm text-gray-500 mt-1">
+        <div className="empty-state">
+          <div className="empty-icon">
+            <SearchX className="h-7 w-7" />
+          </div>
+          <p className="text-lg font-semibold tracking-tight text-ink">No stays match your filters</p>
+          <p className="mt-1 max-w-sm text-sm text-muted">
             Try clearing your filters or searching a different destination.
           </p>
           <button
             type="button"
             onClick={resetAllFilters}
-            className="mt-4 px-5 py-2.5 rounded-full bg-gray-900 text-white text-sm font-medium cursor-pointer"
+            className="btn-dark mt-6 rounded-full! px-6 py-2.5 text-sm"
           >
             Reset all filters
           </button>
@@ -312,7 +317,7 @@ export default function HomePage() {
         <MapView listings={listings} />
       ) : (
         <>
-          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+          <div className="grid grid-cols-1 gap-x-6 gap-y-9 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
             {listings.map((listing) => (
               <ListingCard
                 key={listing.id}
@@ -324,23 +329,23 @@ export default function HomePage() {
           </div>
 
           {totalPages > 1 && (
-            <div className="mt-10 flex items-center justify-center gap-4">
+            <div className="mt-12 flex items-center justify-center gap-3 sm:gap-4">
               <button
                 type="button"
                 disabled={page <= 1}
                 onClick={() => setPage((p) => p - 1)}
-                className="flex items-center gap-1 px-4 py-2 rounded-full border border-gray-300 text-sm font-medium disabled:opacity-40 hover:bg-gray-50 cursor-pointer"
+                className="btn-outline px-4 py-2 text-sm"
               >
                 <ChevronLeft className="w-4 h-4" /> Previous
               </button>
-              <span className="text-sm text-gray-600">
-                Page <span className="font-semibold text-gray-900">{page}</span> of {totalPages}
+              <span className="text-sm text-muted">
+                Page <span className="font-semibold text-ink">{page}</span> of {totalPages}
               </span>
               <button
                 type="button"
                 disabled={page >= totalPages}
                 onClick={() => setPage((p) => p + 1)}
-                className="flex items-center gap-1 px-4 py-2 rounded-full border border-gray-300 text-sm font-medium disabled:opacity-40 hover:bg-gray-50 cursor-pointer"
+                className="btn-outline px-4 py-2 text-sm"
               >
                 Next <ChevronRight className="w-4 h-4" />
               </button>
@@ -353,7 +358,7 @@ export default function HomePage() {
       <button
         type="button"
         onClick={() => setShowMap((s) => !s)}
-        className="fixed bottom-8 left-1/2 -translate-x-1/2 z-30 flex items-center gap-2 px-5 py-3 rounded-full bg-gray-900 hover:bg-gray-800 text-white text-sm font-semibold shadow-xl transition cursor-pointer"
+        className="fixed bottom-6 left-1/2 z-30 flex -translate-x-1/2 cursor-pointer items-center gap-2 whitespace-nowrap rounded-full bg-ink/90 px-5 py-3 text-sm font-semibold text-canvas shadow-pop backdrop-blur-md transition duration-200 hover:scale-105 sm:bottom-8"
       >
         {showMap ? (
           <>
@@ -368,14 +373,14 @@ export default function HomePage() {
 
       {/* Filters Modal */}
       {showFiltersModal && (
-        <div className="fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4">
-          <div className="bg-white rounded-2xl max-w-lg w-full max-h-[85vh] overflow-y-auto p-6 shadow-2xl">
-            <div className="flex items-center justify-between pb-4 border-b border-gray-200 mb-5">
-              <h2 className="text-lg font-bold text-gray-900">Filters</h2>
+        <div className="modal-overlay">
+          <div className="modal-panel max-w-lg">
+            <div className="mb-5 flex items-center justify-between border-b border-line pb-4">
+              <h2 className="text-lg font-bold tracking-tight text-ink">Filters</h2>
               <button
                 type="button"
                 onClick={() => setShowFiltersModal(false)}
-                className="p-1.5 rounded-full hover:bg-gray-100 cursor-pointer"
+                className="icon-btn p-1.5"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -384,30 +389,30 @@ export default function HomePage() {
             <div className="space-y-6">
               {/* Price Range */}
               <div>
-                <h3 className="text-sm font-semibold text-gray-900 mb-3">
+                <h3 className="mb-3 text-sm font-semibold text-ink">
                   Price range (per night)
                 </h3>
                 <div className="grid grid-cols-2 gap-3">
                   <div>
-                    <label className="block text-xs text-gray-500 mb-1">Minimum ($)</label>
+                    <label className="mb-1 block text-xs text-muted">Minimum ($)</label>
                     <input
                       type="number"
                       min={0}
                       placeholder="0"
                       value={minPrice}
                       onChange={(e) => setMinPrice(e.target.value)}
-                      className="w-full border border-gray-300 rounded-xl px-3 py-2 text-sm outline-none focus:border-gray-900"
+                      className="field"
                     />
                   </div>
                   <div>
-                    <label className="block text-xs text-gray-500 mb-1">Maximum ($)</label>
+                    <label className="mb-1 block text-xs text-muted">Maximum ($)</label>
                     <input
                       type="number"
                       min={0}
                       placeholder="500"
                       value={maxPrice}
                       onChange={(e) => setMaxPrice(e.target.value)}
-                      className="w-full border border-gray-300 rounded-xl px-3 py-2 text-sm outline-none focus:border-gray-900"
+                      className="field"
                     />
                   </div>
                 </div>
@@ -415,17 +420,17 @@ export default function HomePage() {
 
               {/* Property Type */}
               <div>
-                <h3 className="text-sm font-semibold text-gray-900 mb-3">Property type</h3>
+                <h3 className="mb-3 text-sm font-semibold text-ink">Property type</h3>
                 <div className="flex flex-wrap gap-2">
                   {PROPERTY_TYPES.map((type) => (
                     <button
                       key={type}
                       type="button"
                       onClick={() => setPropertyType(type)}
-                      className={`px-3.5 py-2 rounded-full text-xs font-medium border transition cursor-pointer ${
+                      className={`chip ${
                         propertyType === type
-                          ? "bg-gray-900 text-white border-gray-900"
-                          : "bg-white text-gray-700 border-gray-300 hover:border-gray-900"
+                          ? "chip-on"
+                          : "chip-off"
                       }`}
                     >
                       {type}
@@ -436,7 +441,7 @@ export default function HomePage() {
 
               {/* Amenities */}
               <div>
-                <h3 className="text-sm font-semibold text-gray-900 mb-3">Amenities</h3>
+                <h3 className="mb-3 text-sm font-semibold text-ink">Amenities</h3>
                 <div className="flex flex-wrap gap-2">
                   {AMENITY_OPTIONS.map((item) => {
                     const selected = amenity === item;
@@ -445,10 +450,10 @@ export default function HomePage() {
                         key={item}
                         type="button"
                         onClick={() => setAmenity(selected ? "" : item)}
-                        className={`px-3.5 py-2 rounded-full text-xs font-medium border transition cursor-pointer ${
+                        className={`chip ${
                           selected
-                            ? "bg-gray-900 text-white border-gray-900"
-                            : "bg-white text-gray-700 border-gray-300 hover:border-gray-900"
+                            ? "chip-on"
+                            : "chip-off"
                         }`}
                       >
                         {item}
@@ -460,7 +465,7 @@ export default function HomePage() {
             </div>
 
             {/* Modal Footer */}
-            <div className="flex items-center justify-between pt-5 mt-6 border-t border-gray-200">
+            <div className="mt-6 flex items-center justify-between border-t border-line pt-5">
               <button
                 type="button"
                 onClick={() => {
@@ -469,7 +474,7 @@ export default function HomePage() {
                   setPropertyType("All");
                   setAmenity("");
                 }}
-                className="text-sm font-semibold underline text-gray-700 cursor-pointer"
+                className="cursor-pointer text-sm font-semibold text-body underline underline-offset-4"
               >
                 Clear filters
               </button>
@@ -479,7 +484,7 @@ export default function HomePage() {
                   setPage(1);
                   setShowFiltersModal(false);
                 }}
-                className="px-6 py-2.5 rounded-xl bg-gray-900 hover:bg-gray-800 text-white text-sm font-semibold cursor-pointer"
+                className="btn-dark px-6 py-2.5 text-sm"
               >
                 Show stays
               </button>

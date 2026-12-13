@@ -70,17 +70,17 @@ export default function Navbar() {
   };
 
   return (
-    <header className="sticky top-0 z-40 bg-white border-b border-gray-200">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+    <header className="sticky top-0 z-40 border-b border-line bg-canvas/85 backdrop-blur-md">
+      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-2 px-4 sm:h-20 sm:px-6 lg:px-8">
         {/* Nestaway Brand Logo */}
         <Link
           href="/"
-          className="flex items-center gap-2.5 text-[#FF385C] font-bold text-2xl tracking-tight group"
+          className="group flex shrink-0 items-center gap-2 rounded-xl text-xl font-bold tracking-tight text-brand sm:gap-2.5 sm:text-2xl"
         >
           <svg
             viewBox="0 0 64 64"
             fill="none"
-            className="w-9 h-9 transition-transform duration-200 group-hover:scale-105"
+            className="h-8 w-8 transition-transform duration-300 group-hover:-rotate-6 group-hover:scale-105 sm:h-9 sm:w-9"
           >
             <defs>
               <linearGradient
@@ -120,33 +120,33 @@ export default function Navbar() {
         </Link>
 
         {/* Center Quick Links */}
-        <nav className="hidden md:flex items-center gap-6 text-sm font-medium">
+        <nav className="hidden items-center gap-1 rounded-full border border-line bg-subtle/70 p-1 text-sm font-medium md:flex">
           <Link
             href="/"
-            className={`pb-1 transition ${
+            className={`rounded-full px-4 py-1.5 transition ${
               pathname === "/"
-                ? "text-gray-900 font-semibold border-b-2 border-gray-900"
-                : "text-gray-500 hover:text-gray-900"
+                ? "bg-surface font-semibold text-ink shadow-card"
+                : "text-muted hover:text-ink"
             }`}
           >
             Stays
           </Link>
           <Link
             href="/trips"
-            className={`pb-1 transition ${
+            className={`rounded-full px-4 py-1.5 transition ${
               pathname === "/trips"
-                ? "text-gray-900 font-semibold border-b-2 border-gray-900"
-                : "text-gray-500 hover:text-gray-900"
+                ? "bg-surface font-semibold text-ink shadow-card"
+                : "text-muted hover:text-ink"
             }`}
           >
             My Trips
           </Link>
           <Link
             href="/wishlists"
-            className={`pb-1 transition ${
+            className={`rounded-full px-4 py-1.5 transition ${
               pathname === "/wishlists"
-                ? "text-gray-900 font-semibold border-b-2 border-gray-900"
-                : "text-gray-500 hover:text-gray-900"
+                ? "bg-surface font-semibold text-ink shadow-card"
+                : "text-muted hover:text-ink"
             }`}
           >
             Wishlists
@@ -154,11 +154,11 @@ export default function Navbar() {
         </nav>
 
         {/* Right Controls */}
-        <div className="flex items-center gap-2 relative">
+        <div className="relative flex items-center gap-0.5 sm:gap-1.5">
           <button
             type="button"
             onClick={handleToggleRole}
-            className="hidden sm:inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-sm font-semibold text-gray-800 hover:bg-gray-100 transition cursor-pointer"
+            className="hidden cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-full px-4 py-2 text-sm font-semibold text-ink transition hover:bg-subtle lg:inline-flex"
           >
             {isHostMode ? "Switch to traveling" : "Switch to hosting"}
           </button>
@@ -169,10 +169,10 @@ export default function Navbar() {
             aria-label="Toggle dark mode"
             title={darkMode ? "Switch to Light Mode" : "Switch to Dark Mode"}
             onClick={toggleDarkMode}
-            className="p-2.5 rounded-full hover:bg-gray-100 text-gray-700 transition cursor-pointer"
+            className="icon-btn p-2.5"
           >
             {darkMode ? (
-              <Sun className="w-4 h-4 text-amber-400" />
+              <Sun className="h-4 w-4 text-amber-400" />
             ) : (
               <Moon className="w-4 h-4" />
             )}
@@ -187,15 +187,15 @@ export default function Navbar() {
                 setCurrencyOpen((o) => !o);
                 setMenuOpen(false);
               }}
-              className="flex items-center gap-1.5 px-3 py-2 rounded-full hover:bg-gray-100 text-gray-700 text-xs font-semibold transition cursor-pointer"
+              className="icon-btn gap-1.5 whitespace-nowrap px-2.5 py-2 text-xs font-semibold sm:px-3"
             >
               <Globe className="w-4 h-4" />
-              <span>{CURRENCIES[currency].symbol} {currency}</span>
+              <span>{CURRENCIES[currency].symbol} <span className="max-[399px]:sr-only">{currency}</span></span>
             </button>
 
             {currencyOpen && (
-              <div className="absolute right-0 top-12 w-56 bg-white rounded-2xl shadow-xl border border-gray-200 py-2 text-sm z-50 animate-modal">
-                <p className="px-4 py-1.5 text-[11px] font-bold uppercase tracking-wide text-gray-400">
+              <div className="popover top-12 w-60">
+                <p className="px-4 py-1.5 text-[11px] font-bold uppercase tracking-wider text-muted">
                   Choose Currency
                 </p>
                 {(Object.keys(CURRENCIES) as CurrencyCode[]).map((code) => {
@@ -206,19 +206,19 @@ export default function Navbar() {
                       key={code}
                       type="button"
                       onClick={() => handleSelectCurrency(code)}
-                      className={`w-full flex items-center justify-between px-4 py-2.5 hover:bg-gray-50 cursor-pointer ${
-                        active ? "font-semibold text-[#FF385C]" : "text-gray-800"
+                      className={`flex w-full cursor-pointer items-center justify-between px-4 py-2.5 transition hover:bg-subtle ${
+                        active ? "font-semibold text-brand" : "text-ink"
                       }`}
                     >
                       <span className="text-left">
                         <span className="block text-sm">
                           {cfg.symbol} {cfg.code}
                         </span>
-                        <span className="block text-xs text-gray-400 font-normal">
+                        <span className="block text-xs font-normal text-muted">
                           {cfg.label}
                         </span>
                       </span>
-                      {active && <Check className="w-4 h-4 text-[#FF385C]" />}
+                      {active && <Check className="h-4 w-4 text-brand" />}
                     </button>
                   );
                 })}
@@ -233,12 +233,12 @@ export default function Navbar() {
               setMenuOpen((o) => !o);
               setCurrencyOpen(false);
             }}
-            className="flex items-center gap-2.5 pl-3 pr-2 py-1.5 rounded-full border border-gray-300 hover:shadow-md transition cursor-pointer bg-white"
+            className="flex cursor-pointer items-center gap-2 rounded-full border border-line-strong bg-surface py-1 pl-3 pr-1 transition hover:shadow-lift sm:gap-2.5 sm:py-1.5 sm:pr-2"
           >
-            <Menu className="w-4 h-4 text-gray-700" />
+            <Menu className="h-4 w-4 text-ink" />
             <div
-              className={`w-8 h-8 rounded-full flex items-center justify-center text-white text-xs font-bold ${
-                isHostMode ? "bg-[#FF385C]" : "bg-gray-700"
+              className={`flex h-8 w-8 items-center justify-center rounded-full text-xs font-bold text-white ${
+                isHostMode ? "bg-linear-to-br from-brand to-brand-deep" : "bg-gray-700"
               }`}
             >
               {isHostMode ? "MK" : "AS"}
@@ -247,14 +247,14 @@ export default function Navbar() {
 
           {/* Profile Dropdown */}
           {menuOpen && (
-            <div className="absolute right-0 top-14 w-64 bg-white rounded-2xl shadow-xl border border-gray-200 py-2 text-sm z-50 animate-modal">
-              <div className="px-4 py-2.5 border-b border-gray-100">
-                <p className="font-semibold text-gray-900">
+            <div className="popover top-14 w-64">
+              <div className="border-b border-line px-4 py-2.5">
+                <p className="font-semibold text-ink">
                   {isHostMode ? "Maya Kapoor" : "Aarav Sharma"}
                 </p>
-                <p className="text-xs text-gray-500">
+                <p className="text-xs text-muted">
                   Active role:{" "}
-                  <span className="font-semibold text-[#FF385C]">
+                  <span className="font-semibold text-brand">
                     {isHostMode ? "Host" : "Guest"}
                   </span>
                 </p>
@@ -264,39 +264,39 @@ export default function Navbar() {
                 <Link
                   href="/trips"
                   onClick={() => setMenuOpen(false)}
-                  className="flex items-center gap-2.5 px-4 py-2.5 hover:bg-gray-50 text-gray-800"
+                  className="flex items-center gap-2.5 px-4 py-2.5 text-ink transition hover:bg-subtle"
                 >
-                  <Briefcase className="w-4 h-4 text-gray-500" /> My Trips
+                  <Briefcase className="h-4 w-4 text-muted" /> My Trips
                 </Link>
                 <Link
                   href="/wishlists"
                   onClick={() => setMenuOpen(false)}
-                  className="flex items-center gap-2.5 px-4 py-2.5 hover:bg-gray-50 text-gray-800"
+                  className="flex items-center gap-2.5 px-4 py-2.5 text-ink transition hover:bg-subtle"
                 >
-                  <Heart className="w-4 h-4 text-gray-500" /> Wishlists
+                  <Heart className="h-4 w-4 text-muted" /> Wishlists
                 </Link>
                 <Link
                   href="/host"
                   onClick={() => setMenuOpen(false)}
-                  className="flex items-center gap-2.5 px-4 py-2.5 hover:bg-gray-50 text-gray-800"
+                  className="flex items-center gap-2.5 px-4 py-2.5 text-ink transition hover:bg-subtle"
                 >
-                  <LayoutDashboard className="w-4 h-4 text-gray-500" /> Host Dashboard
+                  <LayoutDashboard className="h-4 w-4 text-muted" /> Host Dashboard
                 </Link>
               </div>
 
-              <div className="border-t border-gray-100 py-1">
+              <div className="border-t border-line py-1">
                 <button
                   type="button"
                   onClick={() => {
                     setMenuOpen(false);
                     showToast("Guest–Host Messaging is coming soon!", "info");
                   }}
-                  className="w-full flex items-center justify-between px-4 py-2.5 hover:bg-gray-50 text-gray-700 cursor-pointer"
+                  className="flex w-full cursor-pointer items-center justify-between px-4 py-2.5 text-body transition hover:bg-subtle"
                 >
                   <span className="flex items-center gap-2.5">
-                    <MessageSquare className="w-4 h-4 text-gray-500" /> Messages
+                    <MessageSquare className="h-4 w-4 text-muted" /> Messages
                   </span>
-                  <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-gray-100 text-gray-500">
+                  <span className="rounded-full bg-subtle px-2 py-0.5 text-[10px] font-semibold text-muted">
                     Soon
                   </span>
                 </button>
@@ -306,22 +306,22 @@ export default function Navbar() {
                     setMenuOpen(false);
                     showToast("Identity Verification is coming soon!", "info");
                   }}
-                  className="w-full flex items-center justify-between px-4 py-2.5 hover:bg-gray-50 text-gray-700 cursor-pointer"
+                  className="flex w-full cursor-pointer items-center justify-between px-4 py-2.5 text-body transition hover:bg-subtle"
                 >
                   <span className="flex items-center gap-2.5">
-                    <ShieldCheck className="w-4 h-4 text-gray-500" /> Verify Identity
+                    <ShieldCheck className="h-4 w-4 text-muted" /> Verify Identity
                   </span>
-                  <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-gray-100 text-gray-500">
+                  <span className="rounded-full bg-subtle px-2 py-0.5 text-[10px] font-semibold text-muted">
                     Soon
                   </span>
                 </button>
               </div>
 
-              <div className="border-t border-gray-100 pt-1">
+              <div className="border-t border-line pt-1">
                 <button
                   type="button"
                   onClick={handleToggleRole}
-                  className="w-full flex items-center gap-2.5 px-4 py-2.5 hover:bg-gray-50 font-semibold text-[#FF385C] cursor-pointer"
+                  className="flex w-full cursor-pointer items-center gap-2.5 px-4 py-2.5 font-semibold text-brand transition hover:bg-subtle"
                 >
                   <User className="w-4 h-4" />
                   {isHostMode ? "Switch to Guest mode" : "Switch to Host mode"}

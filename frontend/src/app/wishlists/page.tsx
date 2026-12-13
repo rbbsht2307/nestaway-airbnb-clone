@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
+import { Heart } from "lucide-react";
 import { getWishlists, toggleWishlist } from "@/lib/api";
 import { Listing } from "@/lib/types";
 import ListingCard from "@/components/ListingCard";
@@ -27,33 +28,40 @@ export default function WishlistsPage() {
   };
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-      <h1 className="text-3xl font-bold text-gray-900 mb-2">Wishlists</h1>
-      <p className="text-sm text-gray-500 mb-8">
+    <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 sm:py-10 lg:px-8">
+      <h1 className="mb-2 text-3xl font-bold tracking-tight text-ink">Wishlists</h1>
+      <p className="mb-8 text-sm text-muted">
         Stays you&apos;ve saved for future trips.
       </p>
 
       {loading ? (
-        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+        <div className="grid grid-cols-1 gap-x-6 gap-y-9 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
           {[1, 2, 3, 4].map((i) => (
-            <div key={i} className="aspect-[4/3] rounded-2xl bg-gray-100 animate-pulse" />
+            <div key={i} className="space-y-3">
+              <div className="skeleton aspect-[20/19] rounded-2xl!" />
+              <div className="skeleton h-4 w-3/4" />
+              <div className="skeleton h-3 w-1/2" />
+            </div>
           ))}
         </div>
       ) : items.length === 0 ? (
-        <div className="text-center py-20 border border-dashed border-gray-200 rounded-2xl">
-          <p className="text-lg font-semibold text-gray-900">No saved stays yet</p>
-          <p className="text-sm text-gray-500 mt-1">
+        <div className="empty-state">
+          <div className="empty-icon">
+            <Heart className="h-7 w-7" />
+          </div>
+          <p className="text-lg font-semibold tracking-tight text-ink">No saved stays yet</p>
+          <p className="mt-1 max-w-sm text-sm text-muted">
             Tap the heart icon on any stay to save it here.
           </p>
           <Link
             href="/"
-            className="mt-5 inline-block px-6 py-2.5 rounded-full bg-[#FF385C] text-white text-sm font-semibold hover:bg-[#e31c5f]"
+            className="btn-brand mt-6 rounded-full! px-6 py-2.5 text-sm"
           >
             Browse stays
           </Link>
         </div>
       ) : (
-        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+        <div className="grid grid-cols-1 gap-x-6 gap-y-9 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
           {items.map((listing) => (
             <ListingCard
               key={listing.id}
