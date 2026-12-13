@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="nestawayGrad" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FF385C" />
+      <stop offset="100%" stop-color="#D70466" />
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="16" fill="url(#nestawayGrad)" />
+  <!-- Roof -->
+  <path
+    d="M15 31L32 16.5L49 31"
+    stroke="#FFFFFF"
+    stroke-width="4.5"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+  <!-- Cozy Nest Bowl -->
+  <path
+    d="M20 34C20 42.2843 25.3726 47 32 47C38.6274 47 44 42.2843 44 34"
+    stroke="#FFFFFF"
+    stroke-width="4.5"
+    stroke-linecap="round"
+  />
+  <!-- Nest Curve Detail -->
+  <path
+    d="M25.5 36.5C27.2 38.5 29.4 39.5 32 39.5C34.6 39.5 36.8 38.5 38.5 36.5"
+    stroke="#FFFFFF"
+    stroke-width="3.2"
+    stroke-linecap="round"
+  />
+</svg>
